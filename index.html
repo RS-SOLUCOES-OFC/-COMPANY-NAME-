@@ -1,0 +1,3461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#facc15" id="metaThemeColor" />
+  <title>Sua Loja • Cardápio & Delivery</title>
+  <script>
+// >>> INÍCIO DA LISTA (LINHA 8 PARA BAIXO) <<<
+window.CONFIG_INICIAL = {
+  whatsapp: "", // Coloque o número aqui (ex: 5511999999999)
+  idiomaPadrao: "auto", // "auto" (IP/navegador) ou "pt", "en", "es", "fr", "ar"
+  taxaCambio: {
+    // Valores baseados em 1 BRL (ajuste conforme quiser)
+    USD: 0.18,
+    EUR: 0.16,
+    KWD: 0.055
+  },
+  fotoCapa: "https://i.imgur.com/7a3YzDK.jpeg", // Foto de capa principal
+  fotoLogo: "https://i.imgur.com/rF0yfdQ.jpeg", // Foto da logo da loja
+  oferta1: "https://i.imgur.com/gCNb2Nj.jpeg", // 1 - Pizza Grande Salgada | 8 P...
+  oferta2: "https://i.imgur.com/Ca06U5A.jpeg", // 2 - Pizza Broto Salgada | 4 P...
+  oferta3: "https://i.imgur.com/eRQTaHK.jpeg", // 3 - Combo Promo - 1 Pizza de Mu...
+  oferta4: "https://i.imgur.com/CBVfs4C.jpeg", // 4 - Pizza Broto Doce | 4 Pe...
+  oferta5: "https://i.imgur.com/Hgk8jmj.jpeg", // 5 - Combo de Esfiha | 10 Esf...
+  oferta6: "https://i.imgur.com/bNcs7bg.jpeg", // 6 - Beirute de Calabresa co...
+  oferta7: "https://i.imgur.com/nsXFGtQ.jpeg", // 7 - Beirute à Moda + Batata Grátis
+  oferta8: "https://i.imgur.com/7YpEvZl.jpeg", // 8 - Combo de Esfiha | 20 Es...
+  oferta9: "https://i.imgur.com/ooGyZAM.jpeg", // 9 - Combo de Esfiha - 10 Ca...
+  oferta10: "https://i.imgur.com/ooGyZAM.jpeg", // 10 - Combo de Esfiha | 10 Car...
+  oferta11: "https://i.imgur.com/BJqHmDy.jpeg", // 11 - Beirute Frango com Catupiry ...
+  item109: "https://i.imgur.com/K1QHum4.jpeg", // 12 - Mais vendidos: Combo 19 Esfihas
+  item201_m: "https://i.imgur.com/K1QHum4.jpeg", // 13 - Momento: Combo 10 Carne + Dolly 2L
+  item103_m: "https://i.imgur.com/K1QHum4.jpeg", // 14 - Momento: Combo Promo 2 Pizzas
+  item110: "https://i.imgur.com/RjdXU0w.jpeg", // 15 - Combos: Combo 19 Esfihas
+  item201: "https://i.imgur.com/pbV4rvJ.jpeg", // 16 - Combos: Combo 10 Carne + Dolly 2L
+  item202: "https://i.imgur.com/Gvcvs4A.jpeg", // 17 - Combos: Combo 10 Carne + 10 Queijo
+  item108: "https://i.imgur.com/KhkCW8D.jpeg", // 18 - Combos: Combo 20 Esfihas Carne
+  item203: "https://i.imgur.com/Pld527p.jpeg", // 19 - Combos: Combo 20 Carne + 10 Queijo
+  item204: "https://i.imgur.com/4azZj40.jpeg", // 20 - Combos: Combo 4 Carne + 4 Queijo
+  item105: "https://i.imgur.com/raEyNjS.jpeg", // 21 - Combos: Combo 10 Esfihas Carne
+  item205: "https://i.imgur.com/5NeXgza.jpeg" // 22 - Espaço extra 22º item
+};
+  </script>
+  <style>
+    :root {
+      --primary: #facc15;
+      --primary-text: #111827;
+      --offer-green: #16a34a;
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-soft: #f3f4f6;
+      --option-bg: #fefce8;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 96px;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+    }
+
+    .lang-bar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: 32px;
+      padding: 0 12px;
+      background: #111827;
+      color: #f9fafb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .lang-select {
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      background: #1f2937;
+      color: #facc15;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0 8px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .toast-banner {
+      position: fixed;
+      top: 44px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-90px);
+      width: calc(100% - 28px);
+      max-width: 452px;
+      background: #111827;
+      color: #fff;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hero-cover-wrap {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      background: #2b211b;
+      overflow: hidden;
+    }
+
+    .hero-cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-cover-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #4a2e1b, #1f1612);
+    }
+
+    .store-sheet {
+      position: relative;
+      margin-top: -22px;
+      background: #ffffff;
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      padding: 18px 16px 14px;
+      border-bottom: 8px solid #f5f6f8;
+    }
+
+    .store-header-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .store-logo-box {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      background: #09090b;
+      color: var(--primary);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.7rem;
+      text-align: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .store-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .store-title-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .store-title-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .store-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .store-meta {
+      font-size: 0.82rem;
+      color: #4b5563;
+      margin-top: 5px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .store-meta strong {
+      color: #111827;
+      font-weight: 800;
+    }
+
+    .store-three-cols {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #f1f3f5;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1fr;
+      align-items: center;
+    }
+
+    .store-col-item {
+      padding: 0 8px;
+      text-align: left;
+    }
+
+    .store-col-item:first-child {
+      padding-left: 0;
+    }
+
+    .store-col-item:not(:last-child) {
+      border-right: 1px solid #eceef2;
+    }
+
+    .store-col-label {
+      font-size: 0.8rem;
+      color: #6b7280;
+      font-weight: 500;
+      line-height: 1.25;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .bolt-icon {
+      color: #eab308;
+      font-size: 0.85rem;
+    }
+
+    .store-col-value {
+      margin-top: 4px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #111827;
+      line-height: 1.2;
+    }
+
+    .fee-free {
+      color: var(--offer-green);
+      font-weight: 800;
+    }
+
+    .fee-old {
+      color: #9ca3af;
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-decoration: line-through;
+      margin-left: 4px;
+    }
+
+    .sticky-nav {
+      position: sticky;
+      top: 32px;
+      z-index: 50;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 14px 10px;
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-input-wrap {
+      flex: 1;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      padding: 0 32px 0 34px;
+      font-size: 0.84rem;
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+    }
+
+    .categories-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      margin-top: 8px;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+      scroll-behavior: smooth;
+    }
+
+    .categories-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-pill {
+      height: 32px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: none;
+      background: var(--surface-soft);
+      color: #374151;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .cat-pill.active {
+      background: #fef08a;
+      color: #111827;
+      font-weight: 800;
+    }
+
+    .section-block {
+      padding: 14px 14px 4px;
+      scroll-margin-top: 124px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .offers-carousel {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+
+    .offers-carousel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .offer-card {
+      width: 118px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .offer-img-box {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .offer-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .discount-tag {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      background: var(--offer-green);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      z-index: 2;
+    }
+
+    .offer-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+      gap: 4px;
+    }
+
+    .offer-price-main {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--offer-green);
+      line-height: 1.1;
+    }
+
+    .offer-price-old {
+      font-size: 0.7rem;
+      color: #9ca3af;
+      text-decoration: line-through;
+    }
+
+    .btn-plus-yellow {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: none;
+      background: var(--primary);
+      color: var(--primary-text);
+      font-size: 1rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .offer-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #1f2937;
+      margin-top: 4px;
+      line-height: 1.22;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .menu-item-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #f3f4f6;
+      cursor: pointer;
+    }
+
+    .menu-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .menu-item-name {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .menu-item-desc {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .menu-item-rank {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #ea580c;
+      margin-top: 4px;
+    }
+
+    .menu-item-prices {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .menu-price-now {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .menu-price-now.has-discount {
+      color: var(--offer-green);
+    }
+
+    .menu-price-old {
+      font-size: 0.74rem;
+      color: #9ca3af;
+      text-decoration: line-through;
+    }
+
+    .menu-discount-badge {
+      background: #dcfce7;
+      color: #15803d;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    .menu-coupon-tag {
+      display: inline-block;
+      margin-top: 4px;
+      background: #dcfce7;
+      color: #15803d;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .menu-item-thumb-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-item-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .foto-slot-label {
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: #6b7280;
+      text-align: center;
+      padding: 6px;
+    }
+
+    .thumb-plus-btn {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: none;
+      background: var(--primary);
+      color: var(--primary-text);
+      font-size: 1rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .qty-badge-pill {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: #111827;
+      color: var(--primary);
+      font-size: 0.7rem;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      z-index: 2;
+    }
+
+    .end-of-menu {
+      text-align: center;
+      color: #9ca3af;
+      font-size: 0.78rem;
+      padding: 18px 14px 8px;
+    }
+
+    .bottom-dock {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      z-index: 80;
+      background: #fff;
+      border-top: 1px solid var(--border);
+    }
+
+    .cart-dock-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      gap: 10px;
+      background: #fff;
+    }
+
+    .cart-dock-bar.visible {
+      display: flex;
+    }
+
+    .cart-dock-total {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .cart-dock-sub {
+      font-size: 0.72rem;
+      color: var(--offer-green);
+      font-weight: 700;
+    }
+
+    .btn-ver-sacola {
+      background: var(--primary);
+      color: var(--primary-text);
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.45);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 120;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #ffffff;
+      color: var(--text);
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      padding: 18px 16px 28px;
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.14);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .modal-top h2 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .btn-close-modal {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: #111827;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .product-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 160;
+    }
+
+    .product-modal-backdrop.open {
+      display: flex;
+    }
+
+    .product-modal-sheet {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      height: 94vh;
+      max-height: 94vh;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .detail-sticky-header {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      background: #ffffff;
+      border-bottom: 1px solid #eceef2;
+      flex-shrink: 0;
+      z-index: 10;
+    }
+
+    .detail-sticky-header.visible {
+      display: flex;
+    }
+
+    .detail-sticky-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: #111827;
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .detail-sticky-title {
+      flex: 1;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #111827;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .product-modal-scroll {
+      flex: 1;
+      overflow-y: auto;
+      background: #ffffff;
+    }
+
+    .product-modal-hero {
+      position: relative;
+      width: 100%;
+      height: 245px;
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .product-modal-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-modal-close {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(31, 41, 55, 0.72);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 3;
+    }
+
+    .product-modal-body {
+      position: relative;
+      margin-top: -18px;
+      background: #ffffff;
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      padding: 20px 16px 24px;
+      z-index: 2;
+    }
+
+    .product-detail-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #111827;
+      line-height: 1.25;
+    }
+
+    .product-detail-from {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: #16a34a;
+      font-weight: 600;
+    }
+
+    .product-detail-prices {
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .product-detail-now {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--offer-green);
+    }
+
+    .product-detail-old {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      text-decoration: line-through;
+      font-weight: 600;
+    }
+
+    .product-detail-badge {
+      background: #dcfce7;
+      color: #15803d;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .product-detail-desc {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: #4b5563;
+      line-height: 1.4;
+    }
+
+    .option-group-card {
+      margin-top: 18px;
+      background: var(--option-bg);
+      border-radius: 14px;
+      padding: 14px 12px;
+    }
+
+    .option-group-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .option-group-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .option-group-sub {
+      font-size: 0.8rem;
+      color: #4b5563;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .option-required-pill {
+      background: var(--primary);
+      color: #111827;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .option-required-pill.done {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .option-rows {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .option-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 4px;
+      border-bottom: 1px solid rgba(202, 138, 4, 0.14);
+      cursor: pointer;
+    }
+
+    .option-row:last-child {
+      border-bottom: none;
+    }
+
+    .option-row-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .option-mini-thumb {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .option-row-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1.25;
+    }
+
+    .option-hot-tag {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #ea580c;
+    }
+
+    .option-row-desc {
+      font-size: 0.76rem;
+      color: #6b7280;
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    .option-row-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .option-extra-price {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .flavor-step-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1.5px solid #111827;
+      background: #ffffff;
+      color: #111827;
+      font-size: 0.95rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .flavor-step-btn.selected {
+      background: var(--primary);
+      border-color: #111827;
+    }
+
+    .flavor-count-badge {
+      min-width: 16px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .borda-radio {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      border: 1.5px solid #9ca3af;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .borda-radio.selected {
+      border-color: #111827;
+      background: var(--primary);
+    }
+
+    .borda-radio.selected::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #111827;
+    }
+
+    .product-obs-section {
+      margin-top: 20px;
+    }
+
+    .product-obs-label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 10px;
+    }
+
+    .product-obs-box {
+      position: relative;
+      background: #f3f4f6;
+      border-radius: 14px;
+      padding: 12px 14px 28px;
+      border: 1px solid transparent;
+    }
+
+    .product-obs-box:focus-within {
+      background: #ffffff;
+      border-color: #d1d5db;
+    }
+
+    .product-obs-textarea {
+      width: 100%;
+      min-height: 76px;
+      border: none;
+      background: transparent;
+      font-size: 0.9rem;
+      color: #111827;
+      resize: none;
+      outline: none;
+      line-height: 1.35;
+    }
+
+    .product-obs-textarea::placeholder {
+      color: #9ca3af;
+    }
+
+    .product-obs-counter {
+      position: absolute;
+      right: 12px;
+      bottom: 8px;
+      font-size: 0.78rem;
+      color: #6b7280;
+      font-weight: 600;
+    }
+
+    .product-modal-footer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px 20px;
+      background: #ffffff;
+      border-top: 1px solid #f3f4f6;
+      flex-shrink: 0;
+    }
+
+    .detail-qty-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .detail-qty-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: none;
+      background: #f3f4f6;
+      color: #111827;
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .detail-qty-value {
+      min-width: 18px;
+      text-align: center;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .btn-detail-add {
+      flex: 1;
+      height: 48px;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary);
+      color: var(--primary-text);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .btn-detail-add-label {
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .btn-detail-add-prices {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      line-height: 1.1;
+    }
+
+    .btn-detail-add-now {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .btn-detail-add-old {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #374151;
+      text-decoration: line-through;
+    }
+
+    .sacola-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f3f4f6;
+      font-size: 0.84rem;
+    }
+
+    .sacola-qty-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sacola-qty-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: #111827;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .field-group {
+      margin-top: 12px;
+    }
+
+    .field-group label.field-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #111827;
+    }
+
+    .field-control {
+      width: 100%;
+      height: 42px;
+      border: 1px solid #d1d5db;
+      border-radius: 14px;
+      padding: 0 12px;
+      font-size: 0.88rem;
+      background: #ffffff;
+      color: #111827;
+      outline: none;
+    }
+
+    .field-control:focus {
+      border-color: #eab308;
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.25);
+    }
+
+    textarea.field-control {
+      height: 68px;
+      padding: 10px 12px;
+      resize: none;
+    }
+
+    .cep-row {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 8px;
+    }
+
+    .cep-status {
+      margin-top: 5px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #6b7280;
+      min-height: 16px;
+    }
+
+    .cep-status.ok {
+      color: #15803d;
+    }
+
+    .cep-status.err {
+      color: #dc2626;
+    }
+
+    .address-subgrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .mode-btn {
+      height: 40px;
+      border-radius: 14px;
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+      color: #374151;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: #fef9c3;
+      border-color: #facc15;
+      color: #111827;
+      font-weight: 800;
+    }
+
+    .payment-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .pay-card-btn {
+      height: 44px;
+      border-radius: 14px;
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+      color: #1f2937;
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      transition: all 0.15s ease;
+    }
+
+    .pay-card-btn.active {
+      background: #fef9c3;
+      border-color: #facc15;
+      color: #111827;
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(250, 204, 21, 0.22);
+    }
+
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 1rem;
+      font-weight: 900;
+      color: #111827;
+    }
+
+    .btn-enviar-zap {
+      width: 100%;
+      height: 48px;
+      margin-top: 12px;
+      border: none;
+      border-radius: 14px;
+      background: #16a34a;
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="lang-bar" id="langBar">
+    <span class="lang-status" id="langStatus">🌐 Auto IP</span>
+    <select class="lang-select" id="langSelect" aria-label="Language">
+      <option value="pt">🇧🇷 PT</option>
+      <option value="en">🇺🇸 EN</option>
+      <option value="es">🇪🇸 ES</option>
+      <option value="fr">🇫🇷 FR</option>
+      <option value="ar">🇸🇦 AR</option>
+    </select>
+  </div>
+
+  <div class="toast-banner" id="toastBanner"></div>
+
+  <div class="hero-cover-wrap" id="heroCoverWrap">
+    <div class="hero-cover-fallback" id="heroCoverFallback">Cole o link da capa em fotoCapa</div>
+    <img class="hero-cover-img" id="heroCoverImg" src="" alt="Capa da loja" style="display:none;" />
+  </div>
+
+  <div class="store-sheet">
+    <div class="store-header-row">
+      <div class="store-logo-box" id="storeLogoBox">SUA<br/>LOJA</div>
+      <div class="store-title-wrap">
+        <div class="store-title-line">
+          <h1 class="store-title" id="storeTitle">Sua Loja</h1>
+        </div>
+        <div class="store-meta" id="storeMeta">Árabe • <strong>★ 4,3 (50+)</strong></div>
+      </div>
+    </div>
+
+    <div class="store-three-cols">
+      <div class="store-col-item">
+        <div class="store-col-label" id="lblNoHorario"><span class="bolt-icon">⚡</span> No Horário</div>
+        <div class="store-col-value" id="colHorario">10-25 Min</div>
+      </div>
+      <div class="store-col-item">
+        <div class="store-col-label" id="lblTaxaEntrega">Taxa de entrega</div>
+        <div class="store-col-value">
+          <span class="fee-free" id="colTaxaGratis">Grátis</span><span class="fee-old" id="colTaxaAntiga">R$5,49</span>
+        </div>
+      </div>
+      <div class="store-col-item">
+        <div class="store-col-label" id="lblEntreguePela">Entregue pela</div>
+        <div class="store-col-value" id="colEntreguePela">Sua Loja</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sticky-nav" id="stickyNav">
+    <div class="search-row">
+      <div class="search-input-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-input" id="searchInput" placeholder="Pesquisar itens na loja" autocomplete="off" />
+        <button type="button" class="search-clear" id="searchClearBtn">✕</button>
+      </div>
+    </div>
+
+    <div class="categories-strip" id="categoriesStrip">
+      <button type="button" class="cat-pill active" data-target="sec-ofertas" data-i18n="catOfertas">Ofertas</button>
+      <button type="button" class="cat-pill" data-target="sec-mais-vendidos" data-i18n="catMaisVendidos">Mais vendidos</button>
+      <button type="button" class="cat-pill" data-target="sec-momento" data-i18n="catMomento">Mais Vendidos do Momento</button>
+      <button type="button" class="cat-pill" data-target="sec-combos" data-i18n="catCombos">Combos de Esfiha</button>
+    </div>
+  </div>
+
+  <main id="menuContainer"></main>
+  <div class="end-of-menu" id="endOfMenuText">Fim do cardápio</div>
+
+  <div class="bottom-dock">
+    <div class="cart-dock-bar" id="cartDockBar">
+      <div>
+        <div class="cart-dock-total" id="dockTotal">R$ 0,00</div>
+        <div class="cart-dock-sub" id="dockCount">0 item(ns) na sacola</div>
+      </div>
+      <button type="button" class="btn-ver-sacola" id="openCartBtn">Ver sacola</button>
+    </div>
+  </div>
+
+  <div class="product-modal-backdrop" id="productDetailModal">
+    <div class="product-modal-sheet">
+      <div class="detail-sticky-header" id="detailStickyHeader">
+        <button type="button" class="detail-sticky-close" id="stickyCloseDetailBtn" aria-label="Fechar">✕</button>
+        <span class="detail-sticky-title" id="detailStickyTitle"></span>
+      </div>
+
+      <div class="product-modal-scroll" id="productDetailScroll">
+        <div class="product-modal-hero" id="detailHero">
+          <button type="button" class="product-modal-close" id="closeDetailModal" aria-label="Fechar">✕</button>
+          <img id="detailImg" src="" alt="Produto" style="display:none;" />
+          <span class="foto-slot-label" id="detailImgFallback"></span>
+        </div>
+
+        <div class="product-modal-body">
+          <h2 class="product-detail-title" id="detailNome"></h2>
+          <div class="product-detail-from" id="detailFromLabel" style="display:none;">a partir de</div>
+          <div class="product-detail-prices">
+            <span class="product-detail-now" id="detailPrecoNow"></span>
+            <span class="product-detail-old" id="detailPrecoOld"></span>
+            <span class="product-detail-badge" id="detailDesconto"></span>
+          </div>
+          <p class="product-detail-desc" id="detailDesc"></p>
+
+          <div id="detailPizzaOptionsWrap"></div>
+
+          <div class="product-obs-section">
+            <label class="product-obs-label" for="detailObsInput" id="lblItemObs">Observações</label>
+            <div class="product-obs-box">
+              <textarea
+                id="detailObsInput"
+                class="product-obs-textarea"
+                maxlength="100"
+                placeholder="Insira suas observações aqui"
+              ></textarea>
+              <span class="product-obs-counter" id="detailObsCounter">0/100</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-modal-footer">
+        <div class="detail-qty-group">
+          <button type="button" class="detail-qty-btn" id="detailMinusBtn" aria-label="Diminuir">−</button>
+          <span class="detail-qty-value" id="detailQtyValue">1</span>
+          <button type="button" class="detail-qty-btn" id="detailPlusBtn" aria-label="Aumentar">+</button>
+        </div>
+        <button type="button" class="btn-detail-add" id="detailConfirmAddBtn">
+          <span class="btn-detail-add-label" id="lblAdicionar">Adicionar</span>
+          <span class="btn-detail-add-prices">
+            <span class="btn-detail-add-now" id="detailBtnNow"></span>
+            <span class="btn-detail-add-old" id="detailBtnOld"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <h2 id="lblSuaSacola">Sua Sacola</h2>
+        <button type="button" class="btn-close-modal" id="closeCartModal">✕</button>
+      </div>
+
+      <div id="sacolaItemsList"></div>
+
+      <div class="field-group">
+        <label class="field-label" id="lblRecebimento">Recebimento</label>
+        <div class="mode-switch">
+          <button type="button" class="mode-btn active" data-mode="entrega" id="btnModeEntrega">Entrega</button>
+          <button type="button" class="mode-btn" data-mode="retirada" id="btnModeRetirada">Retirada</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="cliNome" id="lblSeuNome">Seu nome *</label>
+        <input type="text" class="field-control" id="cliNome" placeholder="Ex: Raul Silva" />
+      </div>
+
+      <div class="field-group" id="cliEnderecoWrap">
+        <label class="field-label" for="cliCep" id="lblCepEndereco">CEP e Endereço de entrega *</label>
+        <div class="cep-row">
+          <input type="text" class="field-control" id="cliCep" inputmode="numeric" maxlength="9" placeholder="CEP (ex: 01001-000)" />
+          <input type="text" class="field-control" id="cliNumero" placeholder="Número *" />
+        </div>
+        <div class="cep-status" id="cepStatus">Digite o CEP para preencher o endereço automaticamente</div>
+
+        <div style="margin-top: 6px;">
+          <input type="text" class="field-control" id="cliRua" placeholder="Rua / Avenida *" />
+        </div>
+
+        <div class="address-subgrid">
+          <input type="text" class="field-control" id="cliBairro" placeholder="Bairro *" />
+          <input type="text" class="field-control" id="cliCidade" placeholder="Cidade / UF" />
+        </div>
+
+        <div style="margin-top: 8px;">
+          <input type="text" class="field-control" id="cliComplemento" placeholder="Complemento / Ponto de referência (opcional)" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" id="lblPagamento">Forma de pagamento</label>
+        <div class="payment-cards" id="paymentCards">
+          <button type="button" class="pay-card-btn active" data-pay="Pix">💠 Pix</button>
+          <button type="button" class="pay-card-btn" data-pay="Cartão">💳 <span id="lblCartao">Cartão</span></button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="cliObs" id="lblCartObs">Observações</label>
+        <textarea class="field-control" id="cliObs" placeholder="Ex: cancelar apenas o que estiver em falta..."></textarea>
+      </div>
+
+      <div class="total-line">
+        <span id="lblTotal">Total</span>
+        <span id="modalTotalValue">R$ 0,00</span>
+      </div>
+
+      <button type="button" class="btn-enviar-zap" id="btnEnviarZap">Enviar pedido no WhatsApp</button>
+    </div>
+  </div>
+
+  <script>
+    const CFG = window.CONFIG_INICIAL || {};
+
+    const LOJA_CONFIG = {
+      nome: "Sua Loja",
+      horario: "10-25 Min",
+      taxaAntigaBRL: 5.49,
+      entreguePela: "Sua Loja"
+    };
+
+    const CURRENCY_BY_LANG = {
+      pt: { code: "BRL", locale: "pt-BR", rate: 1 },
+      en: { code: "USD", locale: "en-US", rate: (CFG.taxaCambio && CFG.taxaCambio.USD) || 0.18 },
+      es: { code: "EUR", locale: "es-ES", rate: (CFG.taxaCambio && CFG.taxaCambio.EUR) || 0.16 },
+      fr: { code: "EUR", locale: "fr-FR", rate: (CFG.taxaCambio && CFG.taxaCambio.EUR) || 0.16 },
+      ar: { code: "KWD", locale: "ar-KW", rate: (CFG.taxaCambio && CFG.taxaCambio.KWD) || 0.055 }
+    };
+
+    const I18N = {
+      pt: {
+        dir: "ltr",
+        autoLabel: "🌐 Auto IP",
+        manualLabel: "🌐 Manual",
+        metaText: "Árabe • <strong>★ 4,3 (50+)</strong>",
+        noHorario: "No Horário",
+        taxaEntrega: "Taxa de entrega",
+        taxaGratis: "Grátis",
+        entreguePela: "Entregue pela",
+        searchPlaceholder: "Pesquisar itens na loja",
+        catOfertas: "Ofertas",
+        catMaisVendidos: "Mais vendidos",
+        catMomento: "Mais Vendidos do Momento",
+        catCombos: "Combos de Esfiha",
+        endOfMenu: "Fim do cardápio",
+        itemsInCart: (n) => `${n} item(ns) na sacola`,
+        verSacola: "Ver sacola",
+        aPartirDe: "a partir de",
+        itemObsLabel: "Observações",
+        itemObsPlaceholder: "Insira suas observações aqui",
+        adicionar: "Adicionar",
+        suaSacola: "Sua Sacola",
+        recebimento: "Recebimento",
+        entrega: "Entrega",
+        retirada: "Retirada",
+        seuNome: "Seu nome *",
+        nomePlaceholder: "Ex: Raul Silva",
+        cepEndereco: "CEP e Endereço de entrega *",
+        cepPlaceholder: "CEP (ex: 01001-000)",
+        numeroPlaceholder: "Número *",
+        cepHint: "Digite o CEP para preencher o endereço automaticamente",
+        cepLoading: "Rastreando endereço pelo CEP...",
+        cepNotFound: "CEP não encontrado. Preencha o endereço manualmente.",
+        cepFound: "Endereço localizado! Informe apenas o número.",
+        cepError: "Não foi possível consultar o CEP agora. Preencha manualmente.",
+        ruaPlaceholder: "Rua / Avenida *",
+        bairroPlaceholder: "Bairro *",
+        cidadePlaceholder: "Cidade / UF",
+        compPlaceholder: "Complemento / Ponto de referência (opcional)",
+        pagamento: "Forma de pagamento",
+        cartao: "Cartão",
+        cartObs: "Observações",
+        cartObsPlaceholder: "Ex: cancelar apenas o que estiver em falta...",
+        total: "Total",
+        enviarZap: "Enviar pedido no WhatsApp",
+        addedToast: "Adicionado à sacola",
+        saboresTitle: "Sabores",
+        saboresSub: (sel, max) => `Selecione ${max} (${sel}/${max})`,
+        bordaTitle: "Borda Favorita?",
+        bordaSub: "Selecione 1",
+        obrigatorio: "Obrigatório",
+        concluido: "Concluído",
+        emAlta: "🔥 Em alta",
+        maisVendidoRank: "1º mais vendido",
+        comCupom: (v) => `${v} Com cupom`,
+        noItemFound: (q) => `Nenhum item encontrado para "${q}".`,
+        needWhatsapp: "Preencha o WhatsApp na linha 8.",
+        emptyCart: "Sacola vazia.",
+        needName: "Digite seu nome.",
+        needStreet: "Digite o CEP ou a rua de entrega.",
+        needNumber: "Digite o número do endereço.",
+        needFlavors: (max) => `Selecione ${max} sabores para continuar.`,
+        needBorda: "Selecione 1 opção de borda para continuar.",
+        maxFlavors: (max) => `Selecione no máximo ${max} sabores.`,
+        zapOrder: "Pedido",
+        zapClient: "Cliente",
+        zapType: "Tipo",
+        zapAddress: "Endereço",
+        zapItems: "Itens",
+        zapSubtotal: "Subtotal",
+        zapPayment: "Pagamento",
+        zapObs: "Obs",
+        zapItemObs: "Obs do item",
+        zapFlavors: "Sabores",
+        zapBorda: "Borda"
+      },
+      en: {
+        dir: "ltr",
+        autoLabel: "🌐 Auto IP",
+        manualLabel: "🌐 Manual",
+        metaText: "Middle Eastern • <strong>★ 4.3 (50+)</strong>",
+        noHorario: "On Time",
+        taxaEntrega: "Delivery fee",
+        taxaGratis: "Free",
+        entreguePela: "Delivered by",
+        searchPlaceholder: "Search items in store",
+        catOfertas: "Offers",
+        catMaisVendidos: "Best sellers",
+        catMomento: "Trending Now",
+        catCombos: "Sfiha Combos",
+        endOfMenu: "End of menu",
+        itemsInCart: (n) => `${n} item(s) in bag`,
+        verSacola: "View bag",
+        aPartirDe: "starting at",
+        itemObsLabel: "Notes",
+        itemObsPlaceholder: "Add your notes here",
+        adicionar: "Add",
+        suaSacola: "Your Bag",
+        recebimento: "Fulfillment",
+        entrega: "Delivery",
+        retirada: "Pickup",
+        seuNome: "Your name *",
+        nomePlaceholder: "Ex: John Smith",
+        cepEndereco: "ZIP/Postal Code & Delivery Address *",
+        cepPlaceholder: "ZIP / CEP (ex: 01001-000)",
+        numeroPlaceholder: "Number *",
+        cepHint: "Type ZIP/CEP to auto-fill address",
+        cepLoading: "Looking up address...",
+        cepNotFound: "ZIP/CEP not found. Fill address manually.",
+        cepFound: "Address found! Enter the street number.",
+        cepError: "Could not look up ZIP/CEP. Fill manually.",
+        ruaPlaceholder: "Street / Avenue *",
+        bairroPlaceholder: "Neighborhood *",
+        cidadePlaceholder: "City / State",
+        compPlaceholder: "Apt, suite or landmark (optional)",
+        pagamento: "Payment method",
+        cartao: "Card",
+        cartObs: "Notes",
+        cartObsPlaceholder: "Ex: cancel only unavailable items...",
+        total: "Total",
+        enviarZap: "Send order on WhatsApp",
+        addedToast: "Added to bag",
+        saboresTitle: "Flavors",
+        saboresSub: (sel, max) => `Select ${max} (${sel}/${max})`,
+        bordaTitle: "Favorite Crust?",
+        bordaSub: "Select 1",
+        obrigatorio: "Required",
+        concluido: "Done",
+        emAlta: "🔥 Trending",
+        maisVendidoRank: "#1 best seller",
+        comCupom: (v) => `${v} With coupon`,
+        noItemFound: (q) => `No items found for "${q}".`,
+        needWhatsapp: "Set WhatsApp number on line 8.",
+        emptyCart: "Bag is empty.",
+        needName: "Please enter your name.",
+        needStreet: "Please enter ZIP/CEP or street.",
+        needNumber: "Please enter the address number.",
+        needFlavors: (max) => `Select ${max} flavors to continue.`,
+        needBorda: "Select 1 crust option to continue.",
+        maxFlavors: (max) => `Select up to ${max} flavors.`,
+        zapOrder: "Order",
+        zapClient: "Customer",
+        zapType: "Type",
+        zapAddress: "Address",
+        zapItems: "Items",
+        zapSubtotal: "Subtotal",
+        zapPayment: "Payment",
+        zapObs: "Notes",
+        zapItemObs: "Item note",
+        zapFlavors: "Flavors",
+        zapBorda: "Crust"
+      },
+      es: {
+        dir: "ltr",
+        autoLabel: "🌐 Auto IP",
+        manualLabel: "🌐 Manual",
+        metaText: "Árabe • <strong>★ 4,3 (50+)</strong>",
+        noHorario: "A tiempo",
+        taxaEntrega: "Envío",
+        taxaGratis: "Gratis",
+        entreguePela: "Entregado por",
+        searchPlaceholder: "Buscar en la tienda",
+        catOfertas: "Ofertas",
+        catMaisVendidos: "Más vendidos",
+        catMomento: "Lo más pedido",
+        catCombos: "Combos de Esfiha",
+        endOfMenu: "Fin del menú",
+        itemsInCart: (n) => `${n} artículo(s) en la bolsa`,
+        verSacola: "Ver bolsa",
+        aPartirDe: "desde",
+        itemObsLabel: "Observaciones",
+        itemObsPlaceholder: "Escribe tus observaciones aquí",
+        adicionar: "Agregar",
+        suaSacola: "Tu Bolsa",
+        recebimento: "Entrega o retiro",
+        entrega: "Envío",
+        retirada: "Retiro",
+        seuNome: "Tu nombre *",
+        nomePlaceholder: "Ej: Carlos Pérez",
+        cepEndereco: "Código postal y dirección *",
+        cepPlaceholder: "C.P. / CEP (ej: 01001-000)",
+        numeroPlaceholder: "Número *",
+        cepHint: "Escribe el código postal para autocompletar",
+        cepLoading: "Buscando dirección...",
+        cepNotFound: "Código no encontrado. Completa manualmente.",
+        cepFound: "¡Dirección encontrada! Indica el número.",
+        cepError: "No se pudo consultar. Completa manualmente.",
+        ruaPlaceholder: "Calle / Avenida *",
+        bairroPlaceholder: "Barrio *",
+        cidadePlaceholder: "Ciudad / Provincia",
+        compPlaceholder: "Piso, depto o referencia (opcional)",
+        pagamento: "Forma de pago",
+        cartao: "Tarjeta",
+        cartObs: "Observaciones",
+        cartObsPlaceholder: "Ej: cancelar solo lo que falte...",
+        total: "Total",
+        enviarZap: "Enviar pedido por WhatsApp",
+        addedToast: "Agregado a la bolsa",
+        saboresTitle: "Sabores",
+        saboresSub: (sel, max) => `Elige ${max} (${sel}/${max})`,
+        bordaTitle: "¿Borde favorito?",
+        bordaSub: "Elige 1",
+        obrigatorio: "Obligatorio",
+        concluido: "Listo",
+        emAlta: "🔥 Popular",
+        maisVendidoRank: "1.º más vendido",
+        comCupom: (v) => `${v} Con cupón`,
+        noItemFound: (q) => `No se encontraron artículos para "${q}".`,
+        needWhatsapp: "Configura WhatsApp en la línea 8.",
+        emptyCart: "La bolsa está vacía.",
+        needName: "Ingresa tu nombre.",
+        needStreet: "Ingresa el código postal o la calle.",
+        needNumber: "Ingresa el número de la dirección.",
+        needFlavors: (max) => `Elige ${max} sabores para continuar.`,
+        needBorda: "Elige 1 borde para continuar.",
+        maxFlavors: (max) => `Elige máximo ${max} sabores.`,
+        zapOrder: "Pedido",
+        zapClient: "Cliente",
+        zapType: "Tipo",
+        zapAddress: "Dirección",
+        zapItems: "Artículos",
+        zapSubtotal: "Subtotal",
+        zapPayment: "Pago",
+        zapObs: "Obs",
+        zapItemObs: "Obs del artículo",
+        zapFlavors: "Sabores",
+        zapBorda: "Borde"
+      },
+      fr: {
+        dir: "ltr",
+        autoLabel: "🌐 Auto IP",
+        manualLabel: "🌐 Manuel",
+        metaText: "Oriental • <strong>★ 4,3 (50+)</strong>",
+        noHorario: "À l'heure",
+        taxaEntrega: "Livraison",
+        taxaGratis: "Gratuit",
+        entreguePela: "Livré par",
+        searchPlaceholder: "Rechercher dans la boutique",
+        catOfertas: "Offres",
+        catMaisVendidos: "Meilleures ventes",
+        catMomento: "Populaires",
+        catCombos: "Combos Esfiha",
+        endOfMenu: "Fin du menu",
+        itemsInCart: (n) => `${n} article(s) dans le panier`,
+        verSacola: "Voir le panier",
+        aPartirDe: "à partir de",
+        itemObsLabel: "Remarques",
+        itemObsPlaceholder: "Ajoutez vos remarques ici",
+        adicionar: "Ajouter",
+        suaSacola: "Votre Panier",
+        recebimento: "Réception",
+        entrega: "Livraison",
+        retirada: "À emporter",
+        seuNome: "Votre nom *",
+        nomePlaceholder: "Ex: Lucas Martin",
+        cepEndereco: "Code postal et adresse *",
+        cepPlaceholder: "Code postal (ex: 01001-000)",
+        numeroPlaceholder: "Numéro *",
+        cepHint: "Saisissez le code postal pour remplir l'adresse",
+        cepLoading: "Recherche de l'adresse...",
+        cepNotFound: "Code introuvable. Saisissez manuellement.",
+        cepFound: "Adresse trouvée ! Ajoutez le numéro.",
+        cepError: "Recherche impossible. Saisissez manuellement.",
+        ruaPlaceholder: "Rue / Avenue *",
+        bairroPlaceholder: "Quartier *",
+        cidadePlaceholder: "Ville / Région",
+        compPlaceholder: "Appartement ou repère (optionnel)",
+        pagamento: "Paiement",
+        cartao: "Carte",
+        cartObs: "Remarques",
+        cartObsPlaceholder: "Ex: annuler uniquement ce qui manque...",
+        total: "Total",
+        enviarZap: "Commander sur WhatsApp",
+        addedToast: "Ajouté au panier",
+        saboresTitle: "Saveurs",
+        saboresSub: (sel, max) => `Choisissez ${max} (${sel}/${max})`,
+        bordaTitle: "Bordure préférée ?",
+        bordaSub: "Choisissez 1",
+        obrigatorio: "Obligatoire",
+        concluido: "Terminé",
+        emAlta: "🔥 Populaire",
+        maisVendidoRank: "N°1 des ventes",
+        comCupom: (v) => `${v} Avec coupon`,
+        noItemFound: (q) => `Aucun article trouvé pour "${q}".`,
+        needWhatsapp: "Ajoutez le WhatsApp ligne 8.",
+        emptyCart: "Le panier est vide.",
+        needName: "Entrez votre nom.",
+        needStreet: "Entrez le code postal ou la rue.",
+        needNumber: "Entrez le numéro de voie.",
+        needFlavors: (max) => `Choisissez ${max} saveurs pour continuer.`,
+        needBorda: "Choisissez 1 bordure pour continuer.",
+        maxFlavors: (max) => `Maximum ${max} saveurs.`,
+        zapOrder: "Commande",
+        zapClient: "Client",
+        zapType: "Mode",
+        zapAddress: "Adresse",
+        zapItems: "Articles",
+        zapSubtotal: "Sous-total",
+        zapPayment: "Paiement",
+        zapObs: "Note",
+        zapItemObs: "Note article",
+        zapFlavors: "Saveurs",
+        zapBorda: "Bordure"
+      },
+      ar: {
+        dir: "rtl",
+        autoLabel: "🌐 تلقائي IP",
+        manualLabel: "🌐 يدوي",
+        metaText: "شرقي • <strong>★ 4.3 (50+)</strong>",
+        noHorario: "في الوقت",
+        taxaEntrega: "التوصيل",
+        taxaGratis: "مجاني",
+        entreguePela: "التوصيل عبر",
+        searchPlaceholder: "ابحث عن المنتجات في المتجر",
+        catOfertas: "العروض",
+        catMaisVendidos: "الأكثر مبيعاً",
+        catMomento: "الأكثر طلباً الآن",
+        catCombos: "عروض الإسفيحا",
+        endOfMenu: "نهاية القائمة",
+        itemsInCart: (n) => `${n} عنصر في السلة`,
+        verSacola: "عرض السلة",
+        aPartirDe: "ابتداءً من",
+        itemObsLabel: "ملاحظات",
+        itemObsPlaceholder: "اكتب ملاحظاتك هنا",
+        adicionar: "أضف",
+        suaSacola: "سلتك",
+        recebimento: "طريقة الاستلام",
+        entrega: "توصيل",
+        retirada: "استلام",
+        seuNome: "اسمك *",
+        nomePlaceholder: "مثال: أحمد علي",
+        cepEndereco: "الرمز البريدي والعنوان *",
+        cepPlaceholder: "الرمز البريدي / CEP",
+        numeroPlaceholder: "الرقم *",
+        cepHint: "أدخل الرمز البريدي لتعبئة العنوان تلقائياً",
+        cepLoading: "جارٍ البحث عن العنوان...",
+        cepNotFound: "الرمز غير موجود. أدخل العنوان يدوياً.",
+        cepFound: "تم العثور على العنوان! أدخل الرقم.",
+        cepError: "تعذر البحث الآن. أدخل العنوان يدوياً.",
+        ruaPlaceholder: "الشارع / الجادة *",
+        bairroPlaceholder: "الحي *",
+        cidadePlaceholder: "المدينة / المنطقة",
+        compPlaceholder: "شقة أو علامة مميزة (اختياري)",
+        pagamento: "طريقة الدفع",
+        cartao: "بطاقة",
+        cartObs: "ملاحظات",
+        cartObsPlaceholder: "مثال: إلغاء غير المتوفر فقط...",
+        total: "الإجمالي",
+        enviarZap: "إرسال الطلب عبر واتساب",
+        addedToast: "تمت الإضافة إلى السلة",
+        saboresTitle: "النكهات",
+        saboresSub: (sel, max) => `اختر ${max} (${sel}/${max})`,
+        bordaTitle: "الأطراف المفضلة؟",
+        bordaSub: "اختر 1",
+        obrigatorio: "مطلوب",
+        concluido: "مكتمل",
+        emAlta: "🔥 رائج",
+        maisVendidoRank: "الأكثر مبيعاً #1",
+        comCupom: (v) => `${v} مع كوبون`,
+        noItemFound: (q) => `لا توجد منتجات لـ "${q}".`,
+        needWhatsapp: "أدخل رقم واتساب في السطر 8.",
+        emptyCart: "السلة فارغة.",
+        needName: "يرجى إدخال اسمك.",
+        needStreet: "يرجى إدخال الرمز البريدي أو الشارع.",
+        needNumber: "يرجى إدخال رقم العنوان.",
+        needFlavors: (max) => `اختر ${max} نكهات للمتابعة.`,
+        needBorda: "اختر نوع أطراف واحداً للمتابعة.",
+        maxFlavors: (max) => `الحد الأقصى ${max} نكهات.`,
+        zapOrder: "الطلب",
+        zapClient: "العميل",
+        zapType: "النوع",
+        zapAddress: "العنوان",
+        zapItems: "المنتجات",
+        zapSubtotal: "المجموع الفرعي",
+        zapPayment: "الدفع",
+        zapObs: "ملاحظة",
+        zapItemObs: "ملاحظة المنتج",
+        zapFlavors: "النكهات",
+        zapBorda: "الأطراف"
+      }
+    };
+
+    const COUNTRY_TO_LANG = {
+      BR: "pt", PT: "pt", AO: "pt", MZ: "pt",
+      US: "en", GB: "en", CA: "en", AU: "en", NZ: "en", IE: "en", IN: "en", ZA: "en",
+      ES: "es", MX: "es", AR: "es", CO: "es", CL: "es", PE: "es", UY: "es", PY: "es", BO: "es", EC: "es", VE: "es",
+      FR: "fr", BE: "fr", CH: "fr", LU: "fr",
+      SA: "ar", AE: "ar", KW: "ar", QA: "ar", BH: "ar", OM: "ar", EG: "ar", JO: "ar", LB: "ar", MA: "ar", DZ: "ar", TN: "ar"
+    };
+
+    function mapNavigatorLang() {
+      const raw = (navigator.language || navigator.userLanguage || "pt").toLowerCase();
+      if (raw.startsWith("pt")) return "pt";
+      if (raw.startsWith("en")) return "en";
+      if (raw.startsWith("es")) return "es";
+      if (raw.startsWith("fr")) return "fr";
+      if (raw.startsWith("ar")) return "ar";
+      return "en";
+    }
+
+    let currentLang = "pt";
+    let isManualLang = false;
+
+    function t() {
+      return I18N[currentLang] || I18N.pt;
+    }
+
+    // Dicionário de tradução de itens, sabores, bordas e descrições
+    const ITEM_I18N = {
+      "Pizza Grande Salgada | 8 Pedaços e 2 Sabores": {
+        en: "Large Savory Pizza | 8 Slices & 2 Flavors",
+        es: "Pizza Grande Salada | 8 Porciones y 2 Sabores",
+        fr: "Grande Pizza Salée | 8 Parts & 2 Saveurs",
+        ar: "بيتزا كبيرة مالحة | 8 قطع ونكهتان"
+      },
+      "Pizza Broto Salgada | 4 Pedaços": {
+        en: "Personal Savory Pizza | 4 Slices",
+        es: "Pizza Personal Salada | 4 Porciones",
+        fr: "Petite Pizza Salée | 4 Parts",
+        ar: "بيتزا صغيرة مالحة | 4 قطع"
+      },
+      "Combo Promo - 1 Pizza de Mu...": {
+        en: "Promo Combo - 1 Mozzarella Pizza...",
+        es: "Combo Promo - 1 Pizza de Muzza...",
+        fr: "Combo Promo - 1 Pizza Mozzarella...",
+        ar: "عرض خاص - 1 بيتزا موزاريلا..."
+      },
+      "Pizza Broto Doce | 4 Pe...": {
+        en: "Personal Sweet Pizza | 4 Sli...",
+        es: "Pizza Personal Dulce | 4 Porc...",
+        fr: "Petite Pizza Sucrée | 4 Pa...",
+        ar: "بيتزا صغيرة حلوة | 4 قط..."
+      },
+      "Combo de Esfiha | 10 Esf...": {
+        en: "Sfiha Combo | 10 Sfihas",
+        es: "Combo de Esfiha | 10 Esfihas",
+        fr: "Combo Esfiha | 10 Esfihas",
+        ar: "عرض إسفيحا | 10 قطع"
+      },
+      "Beirute de Calabresa co...": {
+        en: "Pepperoni / Sausage Beirute w...",
+        es: "Beirute de Calabresa con...",
+        fr: "Beirute Saucisse & Fromage",
+        ar: "بيروتي سجق مع جبن..."
+      },
+      "Beirute à Moda + Batata Grátis": {
+        en: "House Special Beirute + Free Fries",
+        es: "Beirute Especial + Papas Gratis",
+        fr: "Beirute Spécial Maison + Frites Offertes",
+        ar: "بيروتي خاص بالمنزل + بطاطس مجانية"
+      },
+      "Combo de Esfiha | 20 Es...": {
+        en: "Sfiha Combo | 20 Sfihas",
+        es: "Combo de Esfiha | 20 Esfihas",
+        fr: "Combo Esfiha | 20 Esfihas",
+        ar: "عرض إسفيحا | 20 قطعة"
+      },
+      "Combo de Esfiha - 10 Ca...": {
+        en: "Sfiha Combo - 10 Meat",
+        es: "Combo de Esfiha - 10 Carne",
+        fr: "Combo Esfiha - 10 Viande",
+        ar: "عرض إسفيحا - 10 لحم"
+      },
+      "Combo de Esfiha | 10 Car...": {
+        en: "Sfiha Combo | 10 Meat",
+        es: "Combo de Esfiha | 10 Carne",
+        fr: "Combo Esfiha | 10 Viande",
+        ar: "عرض إسفيحا | 10 لحم"
+      },
+      "Beirute Frango com Catupiry ...": {
+        en: "Chicken & Cream Cheese Beirute",
+        es: "Beirute Pollo y Catupiry",
+        fr: "Beirute Poulet & Fromage Frais",
+        ar: "بيروتي دجاج مع جبن كريمي"
+      },
+      "Combo de Esfiha - 10 Carne + 3 Queijo + 3 Frango + 3 Calabresa": {
+        en: "Sfiha Combo - 10 Meat + 3 Cheese + 3 Chicken + 3 Sausage",
+        es: "Combo de Esfiha - 10 Carne + 3 Queso + 3 Pollo + 3 Calabresa",
+        fr: "Combo Esfiha - 10 Viande + 3 Fromage + 3 Poulet + 3 Saucisse",
+        ar: "عرض إسفيحا - 10 لحم + 3 جبن + 3 دجاج + 3 سجق"
+      },
+      "Combo de Esfiha - 10 Esfihas de Carne + Dolly 2l": {
+        en: "Sfiha Combo - 10 Meat Sfihas + 2L Soda",
+        es: "Combo de Esfiha - 10 Esfihas de Carne + Gaseosa 2L",
+        fr: "Combo Esfiha - 10 Sfihas Viande + Soda 2L",
+        ar: "عرض إسفيحا - 10 لحم + مشروب غازي 2 لتر"
+      },
+      "Combo Promo - 1 Pizza de Mussarela Grande + 1 Pizza de C...": {
+        en: "Promo Combo - 1 Large Mozzarella Pizza + 1 Sausage Pizza...",
+        es: "Combo Promo - 1 Pizza Muzzarella Grande + 1 Pizza Calabresa...",
+        fr: "Combo Promo - 1 Grande Pizza Mozzarella + 1 Pizza Saucisse...",
+        ar: "عرض خاص - 1 بيتزا موزاريلا كبيرة + 1 بيتزا سجق..."
+      },
+      "Combo de Esfiha | 10 Carne + 3 Queijo + 3 Frango + 3 Calabresa": {
+        en: "Sfiha Combo | 10 Meat + 3 Cheese + 3 Chicken + 3 Sausage",
+        es: "Combo de Esfiha | 10 Carne + 3 Queso + 3 Pollo + 3 Calabresa",
+        fr: "Combo Esfiha | 10 Viande + 3 Fromage + 3 Poulet + 3 Saucisse",
+        ar: "عرض إسفيحا | 10 لحم + 3 جبن + 3 دجاج + 3 سجق"
+      },
+      "Combo de Esfiha | 10 Esfihas de Carne + Dolly 2l": {
+        en: "Sfiha Combo | 10 Meat Sfihas + 2L Soda",
+        es: "Combo de Esfiha | 10 Esfihas de Carne + Gaseosa 2L",
+        fr: "Combo Esfiha | 10 Sfihas Viande + Soda 2L",
+        ar: "عرض إسفيحا | 10 لحم + مشروب غازي 2 لتر"
+      },
+      "Combo de Esfiha | 10 Esfihas de Carne e 10 Esfihas de Queijo": {
+        en: "Sfiha Combo | 10 Meat Sfihas & 10 Cheese Sfihas",
+        es: "Combo de Esfiha | 10 Esfihas de Carne y 10 de Queso",
+        fr: "Combo Esfiha | 10 Sfihas Viande & 10 Fromage",
+        ar: "عرض إسفيحا | 10 قطع لحم و 10 قطع جبن"
+      },
+      "Combo de Esfiha | 20 Esfihas de Carne": {
+        en: "Sfiha Combo | 20 Meat Sfihas",
+        es: "Combo de Esfiha | 20 Esfihas de Carne",
+        fr: "Combo Esfiha | 20 Sfihas Viande",
+        ar: "عرض إسفيحا | 20 قطعة لحم"
+      },
+      "Combo de Esfiha | 20 Esfihas de Carne + 10 Queijo": {
+        en: "Sfiha Combo | 20 Meat Sfihas + 10 Cheese",
+        es: "Combo de Esfiha | 20 Esfihas de Carne + 10 Queso",
+        fr: "Combo Esfiha | 20 Sfihas Viande + 10 Fromage",
+        ar: "عرض إسفيحا | 20 قطعة لحم + 10 جبن"
+      },
+      "Combo de Esfiha | 4-esfihas de Carne + 4 Esfihas Queijo": {
+        en: "Sfiha Combo | 4 Meat Sfihas + 4 Cheese Sfihas",
+        es: "Combo de Esfiha | 4 Esfihas de Carne + 4 de Queso",
+        fr: "Combo Esfiha | 4 Sfihas Viande + 4 Fromage",
+        ar: "عرض إسفيحا | 4 قطع لحم + 4 قطع جبن"
+      },
+      "Combo de Esfiha | 10 Esfihas de Carne": {
+        en: "Sfiha Combo | 10 Meat Sfihas",
+        es: "Combo de Esfiha | 10 Esfihas de Carne",
+        fr: "Combo Esfiha | 10 Sfihas Viande",
+        ar: "عرض إسفيحا | 10 قطع لحم"
+      }
+    };
+
+    const DESC_I18N = {
+      "Combo promocional com pizza de mussarela e acompanhamentos especiais.": {
+        en: "Promo combo with mozzarella pizza and special sides.",
+        es: "Combo promocional con pizza de muzzarella y acompañamientos.",
+        fr: "Combo promo avec pizza mozzarella et accompagnements.",
+        ar: "عرض خاص مع بيتزا موزاريلا وإضافات مميزة."
+      },
+      "Pizza broto doce com 4 pedaços e cobertura cremosa.": {
+        en: "Personal sweet pizza with 4 slices and creamy topping.",
+        es: "Pizza personal dulce de 4 porciones con cobertura cremosa.",
+        fr: "Petite pizza sucrée de 4 parts avec garniture crémeuse.",
+        ar: "بيتزا صغيرة حلوة 4 قطع مع طبقة كريمية."
+      },
+      "Combo com 10 esfihas abertas assadas na hora.": {
+        en: "Combo with 10 fresh-baked open sfihas.",
+        es: "Combo con 10 esfihas abiertas recién horneadas.",
+        fr: "Combo de 10 sfihas ouvertes cuites au four à la commande.",
+        ar: "عرض 10 قطع إسفيحا مفتوحة مخبوزة طازجة."
+      },
+      "Beirute caprichado de calabresa com queijo e ingredientes frescos.": {
+        en: "Generous sausage beirute with cheese and fresh ingredients.",
+        es: "Beirute abundante de calabresa con queso e ingredientes frescos.",
+        fr: "Beirute généreux à la saucisse, fromage et ingrédients frais.",
+        ar: "بيروتي غني بالسجق مع الجبن ومكونات طازجة."
+      },
+      "Beirute à moda bem servido acompanhado de porção de batata.": {
+        en: "Hearty house special beirute served with french fries.",
+        es: "Beirute especial de la casa bien servido con papas fritas.",
+        fr: "Beirute spécial maison bien garni accompagné de frites.",
+        ar: "بيروتي خاص بالمنزل يُقدم مع بطاطس مقلية."
+      },
+      "Combo com 20 esfihas abertas para compartilhar.": {
+        en: "Combo with 20 open sfihas to share.",
+        es: "Combo con 20 esfihas abiertas para compartir.",
+        fr: "Combo de 20 sfihas ouvertes à partager.",
+        ar: "عرض 20 قطعة إسفيحا مفتوحة للمشاركة."
+      },
+      "Combo com 10 esfihas de carne assadas na hora.": {
+        en: "Combo with 10 fresh-baked meat sfihas.",
+        es: "Combo con 10 esfihas de carne recién horneadas.",
+        fr: "Combo de 10 sfihas à la viande cuites à la commande.",
+        ar: "عرض 10 قطع إسفيحا لحم مخبوزة طازجة."
+      },
+      "Combo com 10 esfihas de carne bem recheadas.": {
+        en: "Combo with 10 generously filled meat sfihas.",
+        es: "Combo con 10 esfihas de carne bien rellenas.",
+        fr: "Combo de 10 sfihas à la viande bien garnies.",
+        ar: "عرض 10 قطع إسفيحا لحم بحشوة وفيرة."
+      },
+      "Beirute de frango com catupiry cremoso no pão sírio.": {
+        en: "Chicken and creamy cheese beirute on pita bread.",
+        es: "Beirute de pollo y queso cremoso en pan árabe.",
+        fr: "Beirute poulet et fromage crémeux sur pain pita.",
+        ar: "بيروتي دجاج مع جبن كريمي على خبز عربي."
+      },
+      "Um combo variado com 19 esfihas abertas: 10 de carne, 3 de queijo, 3 de frango e 3 de calabresa.": {
+        en: "Assorted combo with 19 open sfihas: 10 meat, 3 cheese, 3 chicken and 3 sausage.",
+        es: "Combo variado de 19 esfihas abiertas: 10 carne, 3 queso, 3 pollo y 3 calabresa.",
+        fr: "Combo varié de 19 sfihas : 10 viande, 3 fromage, 3 poulet et 3 saucisse.",
+        ar: "عرض متنوع 19 قطعة إسفيحا: 10 لحم، 3 جبن، 3 دجاج و3 سجق."
+      },
+      "Dez esfihas abertas de carne acompanhadas de Dolly 2l. Um combo prático e bem servido.": {
+        en: "Ten open meat sfihas served with a 2L soda. Practical and filling combo.",
+        es: "Diez esfihas abiertas de carne con gaseosa de 2L. Combo práctico y abundante.",
+        fr: "Dix sfihas à la viande avec soda 2L. Combo pratique et copieux.",
+        ar: "عشر قطع إسفيحا لحم مع مشروب غازي 2 لتر."
+      },
+      "Pizza de Mussarela com queijo derretido e cremoso, e fatias de tomate fresco.": {
+        en: "Mozzarella pizza with melted creamy cheese and fresh tomato slices.",
+        es: "Pizza de muzzarella con queso fundido cremoso y rodajas de tomate fresco.",
+        fr: "Pizza mozzarella au fromage fondant et tranches de tomate fraîche.",
+        ar: "بيتزا موزاريلا بجبن ذائب كريمي وشرائح طماطم طازجة."
+      },
+      "São 20 esfihas abertas para compartilhar: 10 recheadas com carne e 10 com queijo.": {
+        en: "20 open sfihas to share: 10 filled with meat and 10 with cheese.",
+        es: "20 esfihas abiertas para compartir: 10 de carne y 10 de queso.",
+        fr: "20 sfihas à partager : 10 à la viande et 10 au fromage.",
+        ar: "20 قطعة إسفيحا للمشاركة: 10 لحم و10 جبن."
+      },
+      "Vinte esfihas abertas de carne em um combo generoso para dividir com a família ou os amigos.": {
+        en: "Twenty open meat sfihas in a generous combo for family or friends.",
+        es: "Veinte esfihas abiertas de carne en un combo abundante para compartir.",
+        fr: "Vingt sfihas à la viande dans un combo généreux à partager.",
+        ar: "عشرون قطعة إسفيحا لحم في عرض كبير للعائلة والأصدقاء."
+      },
+      "Um combo de respeito com 30 esfihas abertas: 20 de carne e 10 de queijo. Ideal para reunir a galera.": {
+        en: "Big combo with 30 open sfihas: 20 meat and 10 cheese. Great for gatherings.",
+        es: "Gran combo de 30 esfihas abiertas: 20 de carne y 10 de queso. Ideal para grupos.",
+        fr: "Grand combo de 30 sfihas : 20 viande et 10 fromage. Idéal entre amis.",
+        ar: "عرض كبير 30 قطعة إسفيحا: 20 لحم و10 جبن. مثالي للتجمعات."
+      },
+      "Oito esfihas abertas em uma combinação certeira: 4 de carne e 4 de queijo.": {
+        en: "Eight open sfihas in a classic mix: 4 meat and 4 cheese.",
+        es: "Ocho esfihas abiertas en combinación clásica: 4 de carne y 4 de queso.",
+        fr: "Huit sfihas ouvertes : 4 à la viande et 4 au fromage.",
+        ar: "ثماني قطع إسفيحا: 4 لحم و4 جبن."
+      },
+      "Dez esfihas abertas de carne em um combo saboroso e bem servido.": {
+        en: "Ten tasty, well-filled open meat sfihas.",
+        es: "Diez sabrosas esfihas abiertas de carne bien servidas.",
+        fr: "Dix savoureuses sfihas à la viande bien garnies.",
+        ar: "عشر قطع إسفيحا لحم لذيذة بحشوة ممتازة."
+      }
+    };
+
+    const OPTION_I18N = {
+      "1/2 - Pizza Mussarela": { en: "1/2 - Mozzarella Pizza", es: "1/2 - Pizza Muzzarella", fr: "1/2 - Pizza Mozzarella", ar: "1/2 - بيتزا موزاريلا" },
+      "1/2 - Pizza Calabresa": { en: "1/2 - Calabresa Sausage Pizza", es: "1/2 - Pizza Calabresa", fr: "1/2 - Pizza Saucisse", ar: "1/2 - بيتزا سجق" },
+      "1/2 - Pizza Catupiry Original": { en: "1/2 - Original Cream Cheese Pizza", es: "1/2 - Pizza Catupiry Original", fr: "1/2 - Pizza Fromage Frais", ar: "1/2 - بيتزا جبن كريمي" },
+      "1/2 - Pizza Marguerita": { en: "1/2 - Margherita Pizza", es: "1/2 - Pizza Margarita", fr: "1/2 - Pizza Margherita", ar: "1/2 - بيتزا مارجريتا" },
+      "1/2 - Pizza Escarola": { en: "1/2 - Escarole & Bacon Pizza", es: "1/2 - Pizza Escarola y Bacon", fr: "1/2 - Pizza Scarole & Bacon", ar: "1/2 - بيتزا خضار وبيكون" },
+      "1/2 - Pizza Dois Queijos": { en: "1/2 - Two Cheeses Pizza", es: "1/2 - Pizza Dos Quesos", fr: "1/2 - Pizza Deux Fromages", ar: "1/2 - بيتزا نوعين جبن" },
+      "1/2 - Pizza Portuguesa": { en: "1/2 - Portuguese Pizza", es: "1/2 - Pizza Portuguesa", fr: "1/2 - Pizza Portugaise", ar: "1/2 - بيتزا برتغالية" },
+      "1/2 - Pizza Baiana": { en: "1/2 - Spicy Baiana Pizza", es: "1/2 - Pizza Baiana Picante", fr: "1/2 - Pizza Baiana Épicée", ar: "1/2 - بيتزا بايانا حارة" },
+      "1/2 - Pizza Toscana": { en: "1/2 - Toscana Pizza", es: "1/2 - Pizza Toscana", fr: "1/2 - Pizza Toscane", ar: "1/2 - بيتزا توسكانا" },
+      "1/2 - Pizza Milho Verde": { en: "1/2 - Sweet Corn Pizza", es: "1/2 - Pizza de Maíz", fr: "1/2 - Pizza Maïs", ar: "1/2 - بيتزا ذرة" },
+      "1/2 - Pizza Quatro Queijos": { en: "1/2 - Four Cheeses Pizza", es: "1/2 - Pizza Cuatro Quesos", fr: "1/2 - Pizza Quatre Fromages", ar: "1/2 - بيتزا أربعة أجبان" },
+      "1/2 - Pizza Palmito": { en: "1/2 - Hearts of Palm Pizza", es: "1/2 - Pizza de Palmito", fr: "1/2 - Pizza Cœur de Palmier", ar: "1/2 - بيتزا قلب النخيل" },
+      "1/2 - Pizza Espanhola": { en: "1/2 - Spanish Tuna Pizza", es: "1/2 - Pizza Española de Atún", fr: "1/2 - Pizza Espagnole Thon", ar: "1/2 - بيتزا إسبانية بالتونة" },
+      "1/2 - Pizza Catoles": { en: "1/2 - Chicken, Cheese & Bacon Pizza", es: "1/2 - Pizza Pollo, Queso y Bacon", fr: "1/2 - Pizza Poulet, Fromage & Bacon", ar: "1/2 - بيتزا دجاج وجبن وبيكون" },
+      "1/2 - Pizza Atum": { en: "1/2 - Tuna & Onion Pizza", es: "1/2 - Pizza de Atún y Cebolla", fr: "1/2 - Pizza Thon & Oignon", ar: "1/2 - بيتزا تونة وبصل" },
+      "1/2 - Pizza Frango com Catupiry Original": { en: "1/2 - Chicken & Catupiry Pizza", es: "1/2 - Pizza Pollo y Catupiry", fr: "1/2 - Pizza Poulet & Catupiry", ar: "1/2 - بيتزا دجاج وكاتوبيري" },
+      "1/2 - Brotinho Mussarela": { en: "1/2 - Mini Mozzarella Pizza", es: "1/2 - Mini Pizza Muzzarella", fr: "1/2 - Mini Pizza Mozzarella", ar: "1/2 - بيتزا صغيرة موزاريلا" },
+      "1/2 - Brotinho Calabresa": { en: "1/2 - Mini Sausage Pizza", es: "1/2 - Mini Pizza Calabresa", fr: "1/2 - Mini Pizza Saucisse", ar: "1/2 - بيتزا صغيرة سجق" },
+      "1/2 - Brotinho de Catupiry": { en: "1/2 - Mini Cream Cheese Pizza", es: "1/2 - Mini Pizza Catupiry", fr: "1/2 - Mini Pizza Fromage Frais", ar: "1/2 - بيتزا صغيرة جبن كريمي" },
+      "1/2 - Brotinho Marguerita": { en: "1/2 - Mini Margherita Pizza", es: "1/2 - Mini Pizza Margarita", fr: "1/2 - Mini Pizza Margherita", ar: "1/2 - بيتزا صغيرة مارجريتا" },
+      "1/2 - Brotinho de Portuguesa": { en: "1/2 - Mini Portuguese Pizza", es: "1/2 - Mini Pizza Portuguesa", fr: "1/2 - Mini Pizza Portugaise", ar: "1/2 - بيتزا صغيرة برتغالية" },
+      "1/2 - Brotinho de Frango com Catupiry": { en: "1/2 - Mini Chicken & Catupiry Pizza", es: "1/2 - Mini Pizza Pollo y Catupiry", fr: "1/2 - Mini Pizza Poulet & Catupiry", ar: "1/2 - بيتزا صغيرة دجاج وكاتوبيري" },
+      "Mussarela e tomate": { en: "Mozzarella and tomato", es: "Muzzarella y tomate", fr: "Mozzarella et tomate", ar: "موزاريلا وطماطم" },
+      "Calabresa fatiada e cebola": { en: "Sliced sausage and onion", es: "Calabresa en rodajas y cebolla", fr: "Saucisse tranchée et oignon", ar: "شرائح سجق وبصل" },
+      "Presunto, queijo, ervilha, ovos e cebola": { en: "Ham, cheese, peas, egg and onion", es: "Jamón, queso, arvejas, huevo y cebolla", fr: "Jambon, fromage, petits pois, œuf et oignon", ar: "لحم مدخن، جبن، بازلاء، بيض وبصل" },
+      "Frango desfiado e temperado e Catupiry Original": { en: "Seasoned shredded chicken and cream cheese", es: "Pollo desmenuzado condimentado y Catupiry", fr: "Poulet effiloché assaisonné et fromage frais", ar: "دجاج متبل مفتت وجبن كريمي" },
+      "- Borda de Requeijão": { en: "- Cream Cheese Crust", es: "- Borde de Requesón / Queso", fr: "- Bordure Fromage Frais", ar: "- أطراف جبن كريمي" },
+      "- Borda de Cheddar": { en: "- Cheddar Crust", es: "- Borde de Cheddar", fr: "- Bordure Cheddar", ar: "- أطراف شيدر" },
+      "- Borda de Catupiry Original": { en: "- Original Cream Cheese Crust", es: "- Borde Catupiry Original", fr: "- Bordure Fromage Frais Original", ar: "- أطراف جبن كريمي أصلية" },
+      "- Borda de Cheddar Original": { en: "- Original Cheddar Crust", es: "- Borde Cheddar Original", fr: "- Bordure Cheddar Original", ar: "- أطراف شيدر أصلية" }
+    };
+
+    function trText(text, dict) {
+      if (!text) return "";
+      if (currentLang === "pt") return text;
+      const entry = dict[text];
+      if (entry && entry[currentLang]) return entry[currentLang];
+      return text
+        .replace(/\bPizza\b/gi, currentLang === "ar" ? "بيتزا" : "Pizza")
+        .replace(/\bBrotinho\b/gi, currentLang === "en" ? "Mini Pizza" : currentLang === "es" ? "Mini Pizza" : currentLang === "fr" ? "Mini Pizza" : "بيتزا صغيرة")
+        .replace(/\bBorda de\b/gi, currentLang === "en" ? "Crust:" : currentLang === "es" ? "Borde:" : currentLang === "fr" ? "Bordure :" : "أطراف:")
+        .replace(/\bFrango\b/gi, currentLang === "en" ? "Chicken" : currentLang === "es" ? "Pollo" : currentLang === "fr" ? "Poulet" : "دجاج")
+        .replace(/\bQueijo\b/gi, currentLang === "en" ? "Cheese" : currentLang === "es" ? "Queso" : currentLang === "fr" ? "Fromage" : "جبن")
+        .replace(/\bCarne\b/gi, currentLang === "en" ? "Meat" : currentLang === "es" ? "Carne" : currentLang === "fr" ? "Viande" : "لحم")
+        .replace(/\bCalabresa\b/gi, currentLang === "en" ? "Sausage" : currentLang === "es" ? "Calabresa" : currentLang === "fr" ? "Saucisse" : "سجق")
+        .replace(/\bMussarela\b/gi, currentLang === "en" ? "Mozzarella" : currentLang === "es" ? "Muzzarella" : currentLang === "fr" ? "Mozzarella" : "موزاريلا")
+        .replace(/\bPalmito\b/gi, currentLang === "en" ? "Hearts of Palm" : currentLang === "es" ? "Palmito" : currentLang === "fr" ? "Palmier" : "قلب النخيل")
+        .replace(/\bAtum\b/gi, currentLang === "en" ? "Tuna" : currentLang === "es" ? "Atún" : currentLang === "fr" ? "Thon" : "تونة")
+        .replace(/\bMilho\b/gi, currentLang === "en" ? "Corn" : currentLang === "es" ? "Maíz" : currentLang === "fr" ? "Maïs" : "ذرة")
+        .replace(/\bCebola\b/gi, currentLang === "en" ? "Onion" : currentLang === "es" ? "Cebolla" : currentLang === "fr" ? "Oignon" : "بصل")
+        .replace(/\bTomate\b/gi, currentLang === "en" ? "Tomato" : currentLang === "es" ? "Tomate" : currentLang === "fr" ? "Tomate" : "طماطم");
+    }
+
+    const fmtMoney = (valorBRL) => {
+      const cur = CURRENCY_BY_LANG[currentLang] || CURRENCY_BY_LANG.pt;
+      const convertido = Number(valorBRL || 0) * cur.rate;
+      const decimals = cur.code === "KWD" ? 3 : 2;
+      return convertido.toLocaleString(cur.locale, {
+        style: "currency",
+        currency: cur.code,
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+    };
+
+    const SABORES_PIZZA_GRANDE = [
+      { nome: "1/2 - Pizza Mussarela", desc: "Mussarela e tomate" },
+      { nome: "1/2 - Pizza Calabresa", desc: "Calabresa fatiada e cebola" },
+      { nome: "1/2 - Pizza Catupiry Original", desc: "Catupiry Original e oregano" },
+      { nome: "1/2 - Pizza Marguerita", desc: "Mussarela, tomate, parmesão e manjericão" },
+      { nome: "1/2 - Pizza Escarola", desc: "Escarola, mussarela e bacon" },
+      { nome: "1/2 - Pizza Dois Queijos", desc: "Mussarela e Catupiry Original" },
+      { nome: "1/2 - Pizza Portuguesa", desc: "Presunto, queijo, ervilha, ovos e cebola", emAlta: true },
+      { nome: "1/2 - Pizza Baiana", desc: "Presunto, calabresa, ovos, cebola, e (pimenta opcional)" },
+      { nome: "1/2 - Pizza Toscana", desc: "Calabresa e mussarela" },
+      { nome: "1/2 - Pizza Milho Verde", desc: "Catupiry Original e milho verde" },
+      { nome: "1/2 - Pizza Quatro Queijos", desc: "Mussarela, Catupiry, parmesão e provolone" },
+      { nome: "1/2 - Pizza Palmito", desc: "Mussarela e palmito" },
+      { nome: "1/2 - Pizza Espanhola", desc: "Mussarela, atum, cebola e oregano" },
+      { nome: "1/2 - Pizza Catoles", desc: "Frango, mussarela e bacon" },
+      { nome: "1/2 - Pizza Atum", desc: "Atum e cebola" },
+      { nome: "1/2 - Pizza Frango com Catupiry Original", desc: "Frango desfiado e temperado e Catupiry Original", emAlta: true },
+      { nome: "1/2 - Pizza Jardineira", desc: "Mussarela, ervilha, bacon, palmito, tomate e azeitona" },
+      { nome: "1/2 - Pizza A Moda da Casa", desc: "Frango, palmito, bacon, tomate, e mussarela" },
+      { nome: "1/2 - Pizza Brasileira", desc: "Frango, ervilha, milho e mussarela" },
+      { nome: "1/2 - Pizza Paulistana", desc: "Palmito, Atum, Mussarela E Cebola" },
+      { nome: "1/2 - Pizza Bauru", desc: "Presunto, Queijo, Tomate E Oregano" },
+      { nome: "1/2 - Pizza Caipira", desc: "Frango, Milho E Catupiry" },
+      { nome: "1/2 - Pizza Americana", desc: "Palmito, Atum, Mussarela E Cebola" },
+      { nome: "1/2 - Pizza Jardineira Ii", desc: "Atum, Milho, Ervilha, Cebola E Catupiry" },
+      { nome: "1/2 - Pizza Siciliana", desc: "Mussarela, Tomate, Palmito" },
+      { nome: "1/2 - Pizza Pizzaiolo", desc: "Frango, palmito e cheddar Original" },
+      { nome: "1/2 - Pizza Atum Especial", desc: "Atum, Palmito, Ervilha, Ovos E Cebola" },
+      { nome: "1/2 - Pizza Tropical", desc: "Presunto, Tomate, Palmito E Mussarela" },
+      { nome: "1/2 - Pizza Mineira", desc: "Frango Desfiado, Milho, Ovos, Bacon E Mussarela" },
+      { nome: "1/2 - Pizza Grega", desc: "Calabresa, cebola e Catupiry Original" }
+    ];
+
+    const SABORES_PIZZA_BROTO = [
+      { nome: "1/2 - Brotinho Mussarela", desc: "Mussarela e tomate" },
+      { nome: "1/2 - Brotinho Calabresa", desc: "Calabresa fatiada e cebola" },
+      { nome: "1/2 - Brotinho de Catupiry", desc: "Catupiry Original, oregano e azeitona" },
+      { nome: "1/2 - Brotinho Marguerita", desc: "Mussarela, tomate, parmesão e manjericão" },
+      { nome: "1/2 - Brotinho Escarola com Bacon", desc: "Mussarela, escarola temperada e bacon" },
+      { nome: "1/2 - Brotinho de Dois Queijos", desc: "Mussarela e Catupiry Original", thumb: "https://i.imgur.com/Ca06U5A.jpeg" },
+      { nome: "1/2 - Brotinho de Portuguesa", desc: "Presunto, mussarela, ervilha, ovos e cebola" },
+      { nome: "1/2 - Brotinho Baiana", desc: "Presunto, calabresa, ovos, cebola e pimenta", thumb: "https://i.imgur.com/Ca06U5A.jpeg" },
+      { nome: "1/2 - Brotinho Toscana", desc: "Calabresa fatiada e mussarela" },
+      { nome: "1/2 - Brotinho de Milho Verde", desc: "Catupiry Original e milho verde" },
+      { nome: "1/2 - Brotinho de Palmito", desc: "Mussarela e palmito" },
+      { nome: "1/2 - Brotinho Espanhola", desc: "Mussarela, atum e cebola" },
+      { nome: "1/2 - Brotinho Catoles", desc: "Frango, mussarela e bacon" },
+      { nome: "1/2 - Brotinho de Atum com Queijo", desc: "Atum e Mussarela" },
+      { nome: "1/2 - Brotinho de Atum Acebolada", desc: "Atum em pedaços e cebola" },
+      { nome: "1/2 - Brotinho de Frango com Catupiry", desc: "Frango temperado e Catupiry Original" },
+      { nome: "1/2 - Brotinho Jardineira", desc: "Mussarela, ervilha, bacon, palmito, tomate e azeitonas" },
+      { nome: "1/2 - Brotinho A Moda da Casa", desc: "Frango, palmito, bacon, tomate e mussarela" },
+      { nome: "1/2 - Brotinho Brasileira", desc: "Frango, ervilha, milho e mussarela" },
+      { nome: "1/2 - Brotinho Quatro Queijos", desc: "Mussarela, Catupiry, parmesão e provolone", thumb: "https://i.imgur.com/Ca06U5A.jpeg" },
+      { nome: "1/2 - Brotinho Paulistana", desc: "Palmito, atum, cebola e mussarela" },
+      { nome: "1/2 - Brotinho de Bauru", desc: "Presunto, queijo, tomate e oregano" },
+      { nome: "1/2 - Brotinho Caipira", desc: "Frango, milho e Catupiry" },
+      { nome: "1/2 - Brotinho Americana", desc: "Palmito, atum, cebola e mussarela" },
+      { nome: "1/2 - Brotinho Jardineira Ii", desc: "Atum, milho, ervilha, cebola e Catupiry" },
+      { nome: "1/2 - Brotinho Siciliana", desc: "Mussarela, tomate e palmito" },
+      { nome: "1/2 - Brotinho Pizzaiolo", desc: "Frango, palmito e cheddar Original" },
+      { nome: "1/2 - Brotinho Atum Especial", desc: "Atum, palmito, ervilha, ovos e cebola" },
+      { nome: "1/2 - Brotinho Tropical", desc: "Presunto, tomate, palmito e mussarela" },
+      { nome: "1/2 - Brotinho Mineira", desc: "Frango, milho, ovos, bacon e mussarela" },
+      { nome: "1/2 - Brotinho Grega", desc: "Calabresa, Catupiry e cebola" }
+    ];
+
+    const BORDAS_PIZZA = [
+      { id: "requeijao", nome: "- Borda de Requeijão", precoExtra: 0, emAlta: true },
+      { id: "cheddar", nome: "- Borda de Cheddar", precoExtra: 0 },
+      { id: "catupiry-orig", nome: "- Borda de Catupiry Original", precoExtra: 14.90 },
+      { id: "cheddar-orig", nome: "- Borda de Cheddar Original", precoExtra: 14.90 }
+    ];
+
+    const OFERTAS_CARROSSEL = [
+      {
+        id: "of-1",
+        cfgKey: "oferta1",
+        prodId: 101,
+        nome: "Pizza Grande Salgada | 8 Pedaços e 2 Sabores",
+        desc: "",
+        aPartirDe: true,
+        preco: 54.95,
+        precoAntigo: 109.90,
+        desconto: "-50%",
+        pizzaConfig: { saboresMax: 2, sabores: SABORES_PIZZA_GRANDE, bordas: BORDAS_PIZZA }
+      },
+      {
+        id: "of-2",
+        cfgKey: "oferta2",
+        prodId: 102,
+        nome: "Pizza Broto Salgada | 4 Pedaços",
+        desc: "",
+        aPartirDe: true,
+        preco: 44.95,
+        precoAntigo: 89.90,
+        desconto: "-50%",
+        pizzaConfig: { saboresMax: 2, sabores: SABORES_PIZZA_BROTO, bordas: BORDAS_PIZZA }
+      },
+      { id: "of-3", cfgKey: "oferta3", prodId: 103, nome: "Combo Promo - 1 Pizza de Mu...", desc: "Combo promocional com pizza de mussarela e acompanhamentos especiais.", preco: 88.54, precoAntigo: 189.90, desconto: "-46%" },
+      { id: "of-4", cfgKey: "oferta4", prodId: 104, nome: "Pizza Broto Doce | 4 Pe...", desc: "Pizza broto doce com 4 pedaços e cobertura cremosa.", preco: 43.94, precoAntigo: 89.90, desconto: "-40%" },
+      { id: "of-5", cfgKey: "oferta5", prodId: 105, nome: "Combo de Esfiha | 10 Esf...", desc: "Combo com 10 esfihas abertas assadas na hora.", preco: 44.94, precoAntigo: 99.90, desconto: "-45%" },
+      { id: "of-6", cfgKey: "oferta6", prodId: 106, nome: "Beirute de Calabresa co...", desc: "Beirute caprichado de calabresa com queijo e ingredientes frescos.", preco: 44.94, precoAntigo: 99.90, desconto: "-45%" },
+      { id: "of-7", cfgKey: "oferta7", prodId: 107, nome: "Beirute à Moda + Batata Grátis", desc: "Beirute à moda bem servido acompanhado de porção de batata.", preco: 44.94, precoAntigo: 99.90, desconto: "-45%" },
+      { id: "of-8", cfgKey: "oferta8", prodId: 108, nome: "Combo de Esfiha | 20 Es...", desc: "Combo com 20 esfihas abertas para compartilhar.", preco: 62.94, precoAntigo: 139.90, desconto: "-45%" },
+      { id: "of-9", cfgKey: "oferta9", prodId: 109, nome: "Combo de Esfiha - 10 Ca...", desc: "Combo com 10 esfihas de carne assadas na hora.", preco: 50.50, precoAntigo: 110.00, desconto: "-45%" },
+      { id: "of-10", cfgKey: "oferta10", prodId: 110, nome: "Combo de Esfiha | 10 Car...", desc: "Combo com 10 esfihas de carne bem recheadas.", preco: 52.00, precoAntigo: 110.00, desconto: "-40%" },
+      { id: "of-11", cfgKey: "oferta11", prodId: 111, nome: "Beirute Frango com Catupiry ...", desc: "Beirute de frango com catupiry cremoso no pão sírio.", preco: 49.94, precoAntigo: 99.90, desconto: "-40%" }
+    ];
+
+    const SECOES_CARDAPIO = [
+      {
+        id: "sec-mais-vendidos",
+        tituloKey: "catMaisVendidos",
+        itens: [
+          { uid: "mv-109", cfgKey: "item109", id: 109, nome: "Combo de Esfiha - 10 Carne + 3 Queijo + 3 Frango + 3 Calabresa", desc: "Um combo variado com 19 esfihas abertas: 10 de carne, 3 de queijo, 3 de frango e 3 de calabresa.", rank: true, preco: 60.50, precoAntigo: 110.00, desconto: "-45%", cupomBRL: 50.50 }
+        ]
+      },
+      {
+        id: "sec-momento",
+        tituloKey: "catMomento",
+        itens: [
+          { uid: "mm-109", cfgKey: "item201_m", id: 109, nome: "Combo de Esfiha - 10 Carne + 3 Queijo + 3 Frango + 3 Calabresa", desc: "Um combo variado com 19 esfihas abertas: 10 de carne, 3 de queijo, 3 de frango e 3 de calabresa.", rank: true, preco: 60.50, precoAntigo: 110.00, desconto: "-45%", cupomBRL: 50.50 },
+          { uid: "mm-201", cfgKey: "item103_m", id: 201, nome: "Combo de Esfiha - 10 Esfihas de Carne + Dolly 2l", desc: "Dez esfihas abertas de carne acompanhadas de Dolly 2l. Um combo prático e bem servido.", rank: false, preco: 54.94, precoAntigo: 99.90, desconto: "-45%", cupomBRL: 44.94 },
+          { uid: "mm-103", cfgKey: "item110", id: 103, nome: "Combo Promo - 1 Pizza de Mussarela Grande + 1 Pizza de C...", desc: "Pizza de Mussarela com queijo derretido e cremoso, e fatias de tomate fresco.", rank: false, preco: 102.54, precoAntigo: 189.90, desconto: "-46%", cupomBRL: 88.54 }
+        ]
+      },
+      {
+        id: "sec-combos",
+        tituloKey: "catCombos",
+        itens: [
+          { uid: "cb-110", cfgKey: "item201", id: 110, nome: "Combo de Esfiha | 10 Carne + 3 Queijo + 3 Frango + 3 Calabresa", desc: "Um combo variado com 19 esfihas abertas: 10 de carne, 3 de queijo, 3 de frango e 3 de calabresa.", rank: false, preco: 66.00, precoAntigo: 110.00, desconto: "-40%", cupomBRL: 52.00 },
+          { uid: "cb-201", cfgKey: "item202", id: 201, nome: "Combo de Esfiha | 10 Esfihas de Carne + Dolly 2l", desc: "Dez esfihas abertas de carne acompanhadas de Dolly 2l. Um combo prático e bem servido.", rank: false, preco: 54.94, precoAntigo: 99.90, desconto: "-45%", cupomBRL: 44.94 },
+          { uid: "cb-202", cfgKey: "item108", id: 202, nome: "Combo de Esfiha | 10 Esfihas de Carne e 10 Esfihas de Queijo", desc: "São 20 esfihas abertas para compartilhar: 10 recheadas com carne e 10 com queijo.", rank: false, preco: 76.94, precoAntigo: 139.90, desconto: "-45%", cupomBRL: 62.94 },
+          { uid: "cb-108", cfgKey: "item203", id: 108, nome: "Combo de Esfiha | 20 Esfihas de Carne", desc: "Vinte esfihas abertas de carne em um combo generoso para dividir com a família ou os amigos.", rank: false, preco: 76.94, precoAntigo: 139.90, desconto: "-45%", cupomBRL: 62.94 },
+          { uid: "cb-203", cfgKey: "item204", id: 203, nome: "Combo de Esfiha | 20 Esfihas de Carne + 10 Queijo", desc: "Um combo de respeito com 30 esfihas abertas: 20 de carne e 10 de queijo. Ideal para reunir a galera.", rank: false, preco: 109.94, precoAntigo: 199.90, desconto: "-45%", cupomBRL: 95.94 },
+          { uid: "cb-204", cfgKey: "item105", id: 204, nome: "Combo de Esfiha | 4-esfihas de Carne + 4 Esfihas Queijo", desc: "Oito esfihas abertas em uma combinação certeira: 4 de carne e 4 de queijo.", rank: false, preco: 54.94, precoAntigo: 99.90, desconto: "-45%", cupomBRL: 44.94 },
+          { uid: "cb-105", cfgKey: "item205", id: 105, nome: "Combo de Esfiha | 10 Esfihas de Carne", desc: "Dez esfihas abertas de carne em um combo saboroso e bem servido.", rank: false, preco: 54.94, precoAntigo: 99.90, desconto: "-45%", cupomBRL: 44.94 }
+        ]
+      }
+    ];
+
+    const cartEntries = [];
+    let nextCartEntryId = 1;
+    let deliveryMode = "entrega";
+    let selectedPayment = "Pix";
+    let searchFilter = "";
+    let isClickScrolling = false;
+    let clickScrollTimer = null;
+    let currentActiveTarget = "sec-ofertas";
+
+    let activeDetailProduct = null;
+    let detailQty = 1;
+    let selectedFlavors = {};
+    let selectedBordaId = "";
+
+    function getCfgValue(key) {
+      if (!key) return "";
+      const val = CFG[key];
+      return typeof val === "string" ? val.trim() : "";
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBanner");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastT);
+      window.__toastT = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function getAllProductsMap() {
+      const map = new Map();
+      OFERTAS_CARROSSEL.forEach((o) => {
+        if (!map.has(o.prodId)) {
+          map.set(o.prodId, {
+            id: o.prodId,
+            nome: o.nome,
+            desc: o.desc || "",
+            aPartirDe: Boolean(o.aPartirDe),
+            preco: o.preco,
+            precoAntigo: o.precoAntigo || 0,
+            desconto: o.desconto || "",
+            cfgKey: o.cfgKey,
+            pizzaConfig: o.pizzaConfig || null
+          });
+        }
+      });
+      SECOES_CARDAPIO.forEach((sec) => {
+        sec.itens.forEach((it) => {
+          map.set(it.id, {
+            id: it.id,
+            nome: it.nome,
+            desc: it.desc || "",
+            aPartirDe: false,
+            preco: it.preco,
+            precoAntigo: it.precoAntigo || 0,
+            desconto: it.desconto || "",
+            cfgKey: it.cfgKey,
+            pizzaConfig: it.pizzaConfig || null
+          });
+        });
+      });
+      return map;
+    }
+
+    const CATALOGO_MAP = getAllProductsMap();
+
+    function getProductQtyInCart(prodId) {
+      return cartEntries
+        .filter((e) => e.prodId === Number(prodId))
+        .reduce((acc, e) => acc + e.qty, 0);
+    }
+
+    function applyLanguageUI(statusText) {
+      const tr = t();
+      document.documentElement.lang = currentLang === "pt" ? "pt-BR" : currentLang;
+      document.documentElement.dir = tr.dir;
+      document.body.dir = tr.dir;
+
+      const selectEl = document.getElementById("langSelect");
+      if (selectEl.value !== currentLang) selectEl.value = currentLang;
+
+      const statusEl = document.getElementById("langStatus");
+      if (statusText) {
+        statusEl.textContent = statusText;
+      } else {
+        statusEl.textContent = isManualLang ? tr.manualLabel : tr.autoLabel;
+      }
+
+      document.getElementById("storeMeta").innerHTML = tr.metaText;
+      document.getElementById("lblNoHorario").innerHTML = `<span class="bolt-icon">⚡</span> ${tr.noHorario}`;
+      document.getElementById("lblTaxaEntrega").textContent = tr.taxaEntrega;
+      document.getElementById("colTaxaGratis").textContent = tr.taxaGratis;
+      document.getElementById("colTaxaAntiga").textContent = fmtMoney(LOJA_CONFIG.taxaAntigaBRL);
+      document.getElementById("lblEntreguePela").textContent = tr.entreguePela;
+      document.getElementById("searchInput").placeholder = tr.searchPlaceholder;
+
+      document.querySelectorAll(".cat-pill").forEach((pill) => {
+        const key = pill.getAttribute("data-i18n");
+        if (key && tr[key]) pill.textContent = tr[key];
+      });
+
+      document.getElementById("endOfMenuText").textContent = tr.endOfMenu;
+      document.getElementById("openCartBtn").textContent = tr.verSacola;
+      document.getElementById("detailFromLabel").textContent = tr.aPartirDe;
+      document.getElementById("lblItemObs").textContent = tr.itemObsLabel;
+      document.getElementById("detailObsInput").placeholder = tr.itemObsPlaceholder;
+      document.getElementById("lblAdicionar").textContent = tr.adicionar;
+
+      document.getElementById("lblSuaSacola").textContent = tr.suaSacola;
+      document.getElementById("lblRecebimento").textContent = tr.recebimento;
+      document.getElementById("btnModeEntrega").textContent = tr.entrega;
+      document.getElementById("btnModeRetirada").textContent = tr.retirada;
+      document.getElementById("lblSeuNome").textContent = tr.seuNome;
+      document.getElementById("cliNome").placeholder = tr.nomePlaceholder;
+      document.getElementById("lblCepEndereco").textContent = tr.cepEndereco;
+      document.getElementById("cliCep").placeholder = tr.cepPlaceholder;
+      document.getElementById("cliNumero").placeholder = tr.numeroPlaceholder;
+      if (!document.getElementById("cepStatus").classList.contains("ok") && !document.getElementById("cepStatus").classList.contains("err")) {
+        document.getElementById("cepStatus").textContent = tr.cepHint;
+      }
+      document.getElementById("cliRua").placeholder = tr.ruaPlaceholder;
+      document.getElementById("cliBairro").placeholder = tr.bairroPlaceholder;
+      document.getElementById("cliCidade").placeholder = tr.cidadePlaceholder;
+      document.getElementById("cliComplemento").placeholder = tr.compPlaceholder;
+      document.getElementById("lblPagamento").textContent = tr.pagamento;
+      document.getElementById("lblCartao").textContent = tr.cartao;
+      document.getElementById("lblCartObs").textContent = tr.cartObs;
+      document.getElementById("cliObs").placeholder = tr.cartObsPlaceholder;
+      document.getElementById("lblTotal").textContent = tr.total;
+      document.getElementById("btnEnviarZap").textContent = tr.enviarZap;
+
+      renderMenu();
+      updateDockAndModal();
+      if (activeDetailProduct) {
+        renderPizzaOptions();
+        updateDetailModalFooter();
+      }
+    }
+
+    async function detectarIdiomaAutomatico() {
+      const cfgLang = (getCfgValue("idiomaPadrao") || "auto").toLowerCase();
+      if (cfgLang !== "auto" && I18N[cfgLang]) {
+        currentLang = cfgLang;
+        applyLanguageUI(`${t().manualLabel} (${cfgLang.toUpperCase()})`);
+        return;
+      }
+
+      const navLang = mapNavigatorLang();
+      currentLang = navLang;
+      applyLanguageUI(`🌐 IP... (${navLang.toUpperCase()})`);
+
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 2500);
+        const resp = await fetch("https://ipapi.co/json/", { signal: controller.signal });
+        clearTimeout(timeoutId);
+        if (!resp.ok) throw new Error("IP lookup failed");
+        const data = await resp.json();
+        const country = (data.country_code || "").toUpperCase();
+        if (!isManualLang && country && COUNTRY_TO_LANG[country]) {
+          currentLang = COUNTRY_TO_LANG[country];
+          applyLanguageUI(`🌐 IP ${country} • ${currentLang.toUpperCase()}`);
+        }
+      } catch (_) {
+        if (!isManualLang) {
+          applyLanguageUI(`🌐 ${currentLang.toUpperCase()}`);
+        }
+      }
+    }
+
+    document.getElementById("langSelect").addEventListener("change", (e) => {
+      const chosen = e.target.value;
+      if (I18N[chosen]) {
+        isManualLang = true;
+        currentLang = chosen;
+        applyLanguageUI(`${t().manualLabel} • ${chosen.toUpperCase()}`);
+      }
+    });
+
+    function applyStoreMedia() {
+      document.getElementById("storeTitle").textContent = LOJA_CONFIG.nome;
+      document.title = LOJA_CONFIG.nome + " • Cardápio & Delivery";
+      document.getElementById("colHorario").textContent = LOJA_CONFIG.horario;
+      document.getElementById("colTaxaGratis").textContent = t().taxaGratis;
+      document.getElementById("colTaxaAntiga").textContent = fmtMoney(LOJA_CONFIG.taxaAntigaBRL);
+      document.getElementById("colEntreguePela").textContent = LOJA_CONFIG.entreguePela;
+
+      const capaUrl = getCfgValue("fotoCapa");
+      const coverImg = document.getElementById("heroCoverImg");
+      const coverFallback = document.getElementById("heroCoverFallback");
+      if (capaUrl) {
+        coverImg.src = capaUrl;
+        coverImg.style.display = "block";
+        coverFallback.style.display = "none";
+      } else {
+        coverImg.style.display = "none";
+        coverFallback.style.display = "flex";
+      }
+
+      const logoUrl = getCfgValue("fotoLogo");
+      const logoBox = document.getElementById("storeLogoBox");
+      if (logoUrl) {
+        logoBox.innerHTML = `<img src="${logoUrl}" alt="Logo" />`;
+      } else {
+        logoBox.innerHTML = `SUA<br/>LOJA`;
+      }
+    }
+
+    function renderThumbByCfgKey(cfgKey, altText) {
+      const url = getCfgValue(cfgKey);
+      if (url) {
+        return `<img src="${url}" alt="${altText.replace(/"/g, "&quot;")}" loading="lazy" />`;
+      }
+      return `<span class="foto-slot-label">${cfgKey}</span>`;
+    }
+
+    function getSelectedFlavorsCount() {
+      return Object.values(selectedFlavors).reduce((sum, n) => sum + n, 0);
+    }
+
+    function getSelectedBordaObj() {
+      if (!activeDetailProduct || !activeDetailProduct.pizzaConfig || !selectedBordaId) return null;
+      return activeDetailProduct.pizzaConfig.bordas.find((b) => b.id === selectedBordaId) || null;
+    }
+
+    function getUnitPriceWithOptions() {
+      if (!activeDetailProduct) return 0;
+      const borda = getSelectedBordaObj();
+      const extra = borda ? borda.precoExtra || 0 : 0;
+      return activeDetailProduct.preco + extra;
+    }
+
+    function updateDetailModalFooter() {
+      if (!activeDetailProduct) return;
+      const unitNow = getUnitPriceWithOptions();
+      const totalNow = unitNow * detailQty;
+      const totalOld = (activeDetailProduct.precoAntigo || 0) * detailQty;
+
+      document.getElementById("detailQtyValue").textContent = String(detailQty);
+      document.getElementById("detailBtnNow").textContent = fmtMoney(totalNow);
+
+      const oldEl = document.getElementById("detailBtnOld");
+      if (totalOld > totalNow) {
+        oldEl.textContent = fmtMoney(totalOld);
+        oldEl.style.display = "inline";
+      } else {
+        oldEl.textContent = "";
+        oldEl.style.display = "none";
+      }
+    }
+
+    function renderPizzaOptions() {
+      const wrap = document.getElementById("detailPizzaOptionsWrap");
+      if (!activeDetailProduct || !activeDetailProduct.pizzaConfig) {
+        wrap.innerHTML = "";
+        return;
+      }
+
+      const tr = t();
+      const cfg = activeDetailProduct.pizzaConfig;
+      const saboresCount = getSelectedFlavorsCount();
+      const saboresDone = saboresCount === cfg.saboresMax;
+      const bordaDone = Boolean(selectedBordaId);
+
+      const saboresRowsHtml = cfg.sabores
+        .map((sab, idx) => {
+          const sabNome = trText(sab.nome, OPTION_I18N);
+          const sabDesc = trText(sab.desc, OPTION_I18N);
+          const count = selectedFlavors[idx] || 0;
+          const canAdd = saboresCount < cfg.saboresMax;
+          return `
+            <div class="option-row" onclick="stepPizzaFlavor(${idx}, 1)">
+              <div class="option-row-left">
+                ${sab.thumb ? `<img class="option-mini-thumb" src="${sab.thumb}" alt="${sabNome}" />` : ""}
+                <div>
+                  <div class="option-row-name">${sabNome}</div>
+                  ${sab.emAlta ? `<span class="option-hot-tag">${tr.emAlta}</span>` : ""}
+                  ${sabDesc ? `<div class="option-row-desc">${sabDesc}</div>` : ""}
+                </div>
+              </div>
+              <div class="option-row-right" onclick="event.stopPropagation()">
+                ${
+                  count > 0
+                    ? `
+                      <button type="button" class="flavor-step-btn" onclick="stepPizzaFlavor(${idx}, -1)" aria-label="−">−</button>
+                      <span class="flavor-count-badge">${count}</span>
+                      <button type="button" class="flavor-step-btn selected" onclick="stepPizzaFlavor(${idx}, 1)" ${!canAdd ? 'style="opacity:0.45;"' : ""} aria-label="+">+</button>
+                    `
+                    : `
+                      <button type="button" class="flavor-step-btn" onclick="stepPizzaFlavor(${idx}, 1)" ${!canAdd ? 'style="opacity:0.45;"' : ""} aria-label="+">+</button>
+                    `
+                }
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      const bordasRowsHtml = cfg.bordas
+        .map((borda) => {
+          const bordaNome = trText(borda.nome, OPTION_I18N);
+          const isSel = selectedBordaId === borda.id;
+          return `
+            <div class="option-row" onclick="selectPizzaBorda('${borda.id}')">
+              <div class="option-row-left">
+                <div>
+                  <div class="option-row-name">${bordaNome}</div>
+                  ${borda.emAlta ? `<span class="option-hot-tag">${tr.emAlta}</span>` : ""}
+                </div>
+              </div>
+              <div class="option-row-right">
+                ${borda.precoExtra > 0 ? `<span class="option-extra-price">+${fmtMoney(borda.precoExtra)}</span>` : ""}
+                <span class="borda-radio ${isSel ? "selected" : ""}"></span>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      wrap.innerHTML = `
+        <div class="option-group-card">
+          <div class="option-group-top">
+            <div>
+              <div class="option-group-title">${tr.saboresTitle}</div>
+              <div class="option-group-sub">${tr.saboresSub(saboresCount, cfg.saboresMax)}</div>
+            </div>
+            <span class="option-required-pill ${saboresDone ? "done" : ""}">${saboresDone ? tr.concluido : tr.obrigatorio}</span>
+          </div>
+          <div class="option-rows">${saboresRowsHtml}</div>
+        </div>
+
+        <div class="option-group-card">
+          <div class="option-group-top">
+            <div>
+              <div class="option-group-title">${tr.bordaTitle}</div>
+              <div class="option-group-sub">${tr.bordaSub}</div>
+            </div>
+            <span class="option-required-pill ${bordaDone ? "done" : ""}">${bordaDone ? tr.concluido : tr.obrigatorio}</span>
+          </div>
+          <div class="option-rows">${bordasRowsHtml}</div>
+        </div>
+      `;
+    }
+
+    window.stepPizzaFlavor = function (idx, delta) {
+      if (!activeDetailProduct || !activeDetailProduct.pizzaConfig) return;
+      const max = activeDetailProduct.pizzaConfig.saboresMax;
+      const current = selectedFlavors[idx] || 0;
+      const total = getSelectedFlavorsCount();
+
+      if (delta > 0 && total >= max) {
+        showToast(t().maxFlavors(max));
+        return;
+      }
+
+      const next = current + delta;
+      if (next <= 0) {
+        delete selectedFlavors[idx];
+      } else {
+        selectedFlavors[idx] = next;
+      }
+
+      renderPizzaOptions();
+      updateDetailModalFooter();
+    };
+
+    window.selectPizzaBorda = function (bordaId) {
+      selectedBordaId = bordaId;
+      renderPizzaOptions();
+      updateDetailModalFooter();
+    };
+
+    window.openProductDetail = function (prodId, overrideCfgKey) {
+      const baseProd = CATALOGO_MAP.get(Number(prodId));
+      if (!baseProd) return;
+
+      activeDetailProduct = {
+        ...baseProd,
+        cfgKey: overrideCfgKey || baseProd.cfgKey
+      };
+      detailQty = 1;
+      selectedFlavors = {};
+      selectedBordaId = "";
+
+      const prodNome = trText(activeDetailProduct.nome, ITEM_I18N);
+      const prodDesc = trText(activeDetailProduct.desc, DESC_I18N);
+
+      const scrollEl = document.getElementById("productDetailScroll");
+      scrollEl.scrollTop = 0;
+      document.getElementById("detailStickyTitle").textContent = prodNome;
+      document.getElementById("detailStickyHeader").classList.remove("visible");
+
+      const imgEl = document.getElementById("detailImg");
+      const fallbackEl = document.getElementById("detailImgFallback");
+      const imgUrl = getCfgValue(activeDetailProduct.cfgKey);
+
+      if (imgUrl) {
+        imgEl.src = imgUrl;
+        imgEl.alt = prodNome;
+        imgEl.style.display = "block";
+        fallbackEl.style.display = "none";
+      } else {
+        imgEl.src = "";
+        imgEl.style.display = "none";
+        fallbackEl.textContent = activeDetailProduct.cfgKey || "Sem foto";
+        fallbackEl.style.display = "block";
+      }
+
+      document.getElementById("detailNome").textContent = prodNome;
+      document.getElementById("detailFromLabel").style.display = activeDetailProduct.aPartirDe ? "block" : "none";
+      document.getElementById("detailPrecoNow").textContent = fmtMoney(activeDetailProduct.preco);
+
+      const precoOldEl = document.getElementById("detailPrecoOld");
+      if (activeDetailProduct.precoAntigo && activeDetailProduct.precoAntigo > activeDetailProduct.preco) {
+        precoOldEl.textContent = fmtMoney(activeDetailProduct.precoAntigo);
+        precoOldEl.style.display = "inline";
+      } else {
+        precoOldEl.textContent = "";
+        precoOldEl.style.display = "none";
+      }
+
+      const descBadgeEl = document.getElementById("detailDesconto");
+      if (activeDetailProduct.desconto) {
+        descBadgeEl.textContent = activeDetailProduct.desconto;
+        descBadgeEl.style.display = "inline-block";
+      } else {
+        descBadgeEl.textContent = "";
+        descBadgeEl.style.display = "none";
+      }
+
+      const descTextEl = document.getElementById("detailDesc");
+      descTextEl.textContent = prodDesc || "";
+      descTextEl.style.display = prodDesc ? "block" : "none";
+
+      const obsInput = document.getElementById("detailObsInput");
+      obsInput.value = "";
+      document.getElementById("detailObsCounter").textContent = "0/100";
+
+      renderPizzaOptions();
+      updateDetailModalFooter();
+      document.getElementById("productDetailModal").classList.add("open");
+    };
+
+    function closeProductDetail() {
+      document.getElementById("productDetailModal").classList.remove("open");
+      document.getElementById("detailStickyHeader").classList.remove("visible");
+      activeDetailProduct = null;
+    }
+
+    document.getElementById("productDetailScroll").addEventListener("scroll", (e) => {
+      const stickyHeader = document.getElementById("detailStickyHeader");
+      if (e.target.scrollTop > 180) {
+        stickyHeader.classList.add("visible");
+      } else {
+        stickyHeader.classList.remove("visible");
+      }
+    });
+
+    function addConfiguredEntry(prod, qty, obsText, opcoesLista, unitPrecoFinal) {
+      const opcoesTexto = opcoesLista && opcoesLista.length ? opcoesLista.join(" | ") : "";
+      const existing = cartEntries.find(
+        (e) =>
+          e.prodId === prod.id &&
+          e.obs === (obsText || "") &&
+          e.opcoesTexto === opcoesTexto &&
+          e.unitPreco === unitPrecoFinal
+      );
+
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cartEntries.push({
+          entryId: nextCartEntryId++,
+          prodId: prod.id,
+          nome: prod.nome,
+          unitPreco: unitPrecoFinal,
+          qty,
+          obs: obsText || "",
+          opcoesTexto
+        });
+      }
+    }
+
+    window.quickAddItem = function (prodId) {
+      const prod = CATALOGO_MAP.get(Number(prodId));
+      if (!prod) return;
+      if (prod.pizzaConfig) {
+        window.openProductDetail(prodId, prod.cfgKey);
+        return;
+      }
+      addConfiguredEntry(prod, 1, "", [], prod.preco);
+      showToast(t().addedToast);
+      renderMenu();
+      updateDockAndModal();
+    };
+
+    window.stepCartEntry = function (entryId, delta) {
+      const idx = cartEntries.findIndex((e) => e.entryId === Number(entryId));
+      if (idx === -1) return;
+      cartEntries[idx].qty += delta;
+      if (cartEntries[idx].qty <= 0) {
+        cartEntries.splice(idx, 1);
+      }
+      renderMenu();
+      updateDockAndModal();
+    };
+
+    function renderMenu() {
+      const tr = t();
+      const q = searchFilter.toLowerCase().trim();
+      const container = document.getElementById("menuContainer");
+      let html = "";
+
+      const ofertasFiltradas = OFERTAS_CARROSSEL.filter((o) => {
+        if (!q) return true;
+        const nomeTrad = trText(o.nome, ITEM_I18N).toLowerCase();
+        return o.nome.toLowerCase().includes(q) || nomeTrad.includes(q);
+      });
+
+      if (ofertasFiltradas.length > 0) {
+        html += `
+          <section class="section-block" id="sec-ofertas">
+            <h2 class="section-title">${tr.catOfertas}</h2>
+            <div class="offers-carousel">
+              ${ofertasFiltradas
+                .map((of) => {
+                  const ofNome = trText(of.nome, ITEM_I18N);
+                  const qty = getProductQtyInCart(of.prodId);
+                  return `
+                    <div class="offer-card" onclick="openProductDetail(${of.prodId}, '${of.cfgKey}')">
+                      <div class="offer-img-box">
+                        ${qty > 0 ? `<span class="qty-badge-pill">${qty}x</span>` : ""}
+                        ${renderThumbByCfgKey(of.cfgKey, ofNome)}
+                        ${of.desconto ? `<span class="discount-tag">${of.desconto}</span>` : ""}
+                      </div>
+                      <div class="offer-price-row">
+                        <div>
+                          <div class="offer-price-main">${fmtMoney(of.preco)}</div>
+                          ${of.precoAntigo ? `<div class="offer-price-old">${fmtMoney(of.precoAntigo)}</div>` : ""}
+                        </div>
+                        <button type="button" class="btn-plus-yellow" onclick="event.stopPropagation(); quickAddItem(${of.prodId})" aria-label="+">+</button>
+                      </div>
+                      <div class="offer-title">${ofNome}</div>
+                    </div>
+                  `;
+                })
+                .join("")}
+            </div>
+          </section>
+        `;
+      }
+
+      SECOES_CARDAPIO.forEach((sec) => {
+        const secTitulo = tr[sec.tituloKey] || sec.titulo || "";
+        const itensFiltrados = sec.itens.filter((it) => {
+          if (!q) return true;
+          const nomeTrad = trText(it.nome, ITEM_I18N).toLowerCase();
+          const descTrad = trText(it.desc, DESC_I18N).toLowerCase();
+          return (
+            it.nome.toLowerCase().includes(q) ||
+            nomeTrad.includes(q) ||
+            (it.desc && it.desc.toLowerCase().includes(q)) ||
+            descTrad.includes(q) ||
+            secTitulo.toLowerCase().includes(q)
+          );
+        });
+
+        if (itensFiltrados.length === 0) return;
+
+        html += `
+          <section class="section-block" id="${sec.id}">
+            <h2 class="section-title">${secTitulo}</h2>
+            <div class="menu-list">
+              ${itensFiltrados
+                .map((it) => {
+                  const itNome = trText(it.nome, ITEM_I18N);
+                  const itDesc = trText(it.desc, DESC_I18N);
+                  const qty = getProductQtyInCart(it.id);
+                  const hasDisc = Boolean(it.desconto);
+                  return `
+                    <div class="menu-item-card" onclick="openProductDetail(${it.id}, '${it.cfgKey}')">
+                      <div class="menu-item-info">
+                        <div class="menu-item-name">${itNome}</div>
+                        ${itDesc ? `<div class="menu-item-desc">${itDesc}</div>` : ""}
+                        ${it.rank ? `<div class="menu-item-rank">${tr.maisVendidoRank}</div>` : ""}
+                        <div class="menu-item-prices">
+                          <span class="menu-price-now ${hasDisc ? "has-discount" : ""}">${fmtMoney(it.preco)}</span>
+                          ${it.precoAntigo ? `<span class="menu-price-old">${fmtMoney(it.precoAntigo)}</span>` : ""}
+                          ${it.desconto ? `<span class="menu-discount-badge">${it.desconto}</span>` : ""}
+                        </div>
+                        ${it.cupomBRL ? `<span class="menu-coupon-tag">${tr.comCupom(fmtMoney(it.cupomBRL))}</span>` : ""}
+                      </div>
+                      <div class="menu-item-thumb-wrap">
+                        ${qty > 0 ? `<span class="qty-badge-pill">${qty}x</span>` : ""}
+                        ${renderThumbByCfgKey(it.cfgKey, itNome)}
+                        <button type="button" class="thumb-plus-btn" onclick="event.stopPropagation(); quickAddItem(${it.id})" aria-label="+">+</button>
+                      </div>
+                    </div>
+                  `;
+                })
+                .join("")}
+            </div>
+          </section>
+        `;
+      });
+
+      if (!html) {
+        html = `<div style="padding:36px 16px; text-align:center; color:#6b7280; font-size:0.86rem;">${tr.noItemFound(searchFilter)}</div>`;
+      }
+
+      container.innerHTML = html;
+      syncActiveCategoryWithScroll(true);
+    }
+
+    function setActiveCategoryPill(targetId, centerPill = true) {
+      if (!targetId) return;
+      currentActiveTarget = targetId;
+
+      const strip = document.getElementById("categoriesStrip");
+      const pills = strip.querySelectorAll(".cat-pill");
+      let activePill = null;
+
+      pills.forEach((pill) => {
+        const isMatch = pill.getAttribute("data-target") === targetId;
+        pill.classList.toggle("active", isMatch);
+        if (isMatch) activePill = pill;
+      });
+
+      if (activePill && centerPill) {
+        const pillCenter = activePill.offsetLeft + activePill.offsetWidth / 2;
+        const targetScrollLeft = pillCenter - strip.clientWidth / 2;
+        strip.scrollTo({
+          left: Math.max(0, targetScrollLeft),
+          behavior: "smooth"
+        });
+      }
+    }
+
+    function syncActiveCategoryWithScroll(force = false) {
+      if (isClickScrolling && !force) return;
+
+      const sections = Array.from(document.querySelectorAll("#menuContainer .section-block"));
+      if (!sections.length) return;
+
+      const navHeight = (document.getElementById("stickyNav").offsetHeight || 96) + 32;
+      const threshold = navHeight + 24;
+
+      const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+      if (nearBottom) {
+        const lastSec = sections[sections.length - 1];
+        if (lastSec && lastSec.id !== currentActiveTarget) {
+          setActiveCategoryPill(lastSec.id, true);
+        }
+        return;
+      }
+
+      let bestSectionId = sections[0].id;
+      for (let i = 0; i < sections.length; i++) {
+        const rect = sections[i].getBoundingClientRect();
+        if (rect.top <= threshold) {
+          bestSectionId = sections[i].id;
+        } else {
+          break;
+        }
+      }
+
+      if (bestSectionId !== currentActiveTarget) {
+        setActiveCategoryPill(bestSectionId, true);
+      }
+    }
+
+    let scrollRafId = null;
+    window.addEventListener("scroll", () => {
+      if (scrollRafId) return;
+      scrollRafId = requestAnimationFrame(() => {
+        syncActiveCategoryWithScroll(false);
+        scrollRafId = null;
+      });
+    }, { passive: true });
+
+    window.addEventListener("load", () => {
+      if (typeof updateDockAndModal === "function") updateDockAndModal();
+    });
+
+    function getCartTotals() {
+      let count = 0;
+      let subtotal = 0;
+      const rows = cartEntries.map((e) => {
+        const lineTotal = e.unitPreco * e.qty;
+        count += e.qty;
+        subtotal += lineTotal;
+        return { ...e, total: lineTotal };
+      });
+      return { count, subtotal, rows };
+    }
+
+    function updateDockAndModal() {
+      const tr = t();
+      const { count, subtotal, rows } = getCartTotals();
+      const dock = document.getElementById("cartDockBar");
+
+      document.getElementById("dockTotal").textContent = fmtMoney(subtotal);
+      document.getElementById("dockCount").textContent = tr.itemsInCart(count);
+      document.getElementById("modalTotalValue").textContent = fmtMoney(subtotal);
+
+      if (count > 0) {
+        dock.classList.add("visible");
+      } else {
+        dock.classList.remove("visible");
+        document.getElementById("cartModal").classList.remove("open");
+      }
+
+      const listEl = document.getElementById("sacolaItemsList");
+      listEl.innerHTML = rows
+        .map((r) => {
+          const itemNome = trText(r.nome, ITEM_I18N);
+          return `
+          <div class="sacola-row">
+            <div>
+              <div style="font-weight:700;">${itemNome}</div>
+              ${r.opcoesTexto ? `<div style="font-size:0.74rem; color:#4b5563; margin-top:2px;">${r.opcoesTexto}</div>` : ""}
+              <div style="font-size:0.76rem; color:#6b7280; margin-top:2px;">${fmtMoney(r.unitPreco)} • ${fmtMoney(r.total)}</div>
+              ${r.obs ? `<div style="font-size:0.74rem; color:#15803d; margin-top:2px;">${tr.zapObs}: ${r.obs}</div>` : ""}
+            </div>
+            <div class="sacola-qty-box">
+              <button type="button" class="sacola-qty-btn" onclick="stepCartEntry(${r.entryId}, -1)">−</button>
+              <strong style="min-width:18px; text-align:center;">${r.qty}</strong>
+              <button type="button" class="sacola-qty-btn" onclick="stepCartEntry(${r.entryId}, 1)">+</button>
+            </div>
+          </div>
+        `;
+        })
+        .join("");
+    }
+
+    document.getElementById("closeDetailModal").addEventListener("click", closeProductDetail);
+    document.getElementById("stickyCloseDetailBtn").addEventListener("click", closeProductDetail);
+    document.getElementById("productDetailModal").addEventListener("click", (e) => {
+      if (e.target.id === "productDetailModal") closeProductDetail();
+    });
+
+    document.getElementById("detailObsInput").addEventListener("input", (e) => {
+      document.getElementById("detailObsCounter").textContent = `${e.target.value.length}/100`;
+    });
+
+    document.getElementById("detailMinusBtn").addEventListener("click", () => {
+      if (detailQty > 1) {
+        detailQty -= 1;
+        updateDetailModalFooter();
+      }
+    });
+
+    document.getElementById("detailPlusBtn").addEventListener("click", () => {
+      detailQty += 1;
+      updateDetailModalFooter();
+    });
+
+    document.getElementById("detailConfirmAddBtn").addEventListener("click", () => {
+      if (!activeDetailProduct) return;
+      const tr = t();
+
+      const opcoesLista = [];
+      if (activeDetailProduct.pizzaConfig) {
+        const cfg = activeDetailProduct.pizzaConfig;
+        const saboresCount = getSelectedFlavorsCount();
+        if (saboresCount !== cfg.saboresMax) {
+          showToast(tr.needFlavors(cfg.saboresMax));
+          return;
+        }
+        if (!selectedBordaId) {
+          showToast(tr.needBorda);
+          return;
+        }
+
+        const saboresEscolhidos = Object.entries(selectedFlavors)
+          .filter(([, n]) => n > 0)
+          .map(([idx, n]) => `${n > 1 ? n + "x " : ""}${trText(cfg.sabores[Number(idx)].nome, OPTION_I18N)}`);
+        if (saboresEscolhidos.length) {
+          opcoesLista.push(`${tr.zapFlavors}: ` + saboresEscolhidos.join(", "));
+        }
+
+        const bordaObj = getSelectedBordaObj();
+        if (bordaObj) {
+          const bordaTrad = trText(bordaObj.nome, OPTION_I18N).replace(/^[-\s]+/, "");
+          const extraLabel = bordaObj.precoExtra > 0 ? ` (+${fmtMoney(bordaObj.precoExtra)})` : "";
+          opcoesLista.push(`${tr.zapBorda}: ` + bordaTrad + extraLabel);
+        }
+      }
+
+      const obsVal = document.getElementById("detailObsInput").value.trim();
+      const unitFinal = getUnitPriceWithOptions();
+      const prodCopy = { ...activeDetailProduct };
+      const qtyToAdd = detailQty;
+
+      closeProductDetail();
+      addConfiguredEntry(prodCopy, qtyToAdd, obsVal, opcoesLista, unitFinal);
+      showToast(tr.addedToast);
+      renderMenu();
+      updateDockAndModal();
+    });
+
+    document.querySelectorAll(".cat-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        const targetId = pill.getAttribute("data-target");
+        setActiveCategoryPill(targetId, true);
+
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          isClickScrolling = true;
+          clearTimeout(clickScrollTimer);
+
+          const navHeight = (document.getElementById("stickyNav").offsetHeight || 96) + 32;
+          const topPos = targetEl.getBoundingClientRect().top + window.scrollY - navHeight + 2;
+
+          window.scrollTo({
+            top: Math.max(0, topPos),
+            behavior: "smooth"
+          });
+
+          clickScrollTimer = setTimeout(() => {
+            isClickScrolling = false;
+            syncActiveCategoryWithScroll(true);
+          }, 650);
+        }
+      });
+    });
+
+    const searchInput = document.getElementById("searchInput");
+    const searchClearBtn = document.getElementById("searchClearBtn");
+    searchInput.addEventListener("input", (e) => {
+      searchFilter = e.target.value;
+      searchClearBtn.style.display = searchFilter.trim() ? "block" : "none";
+      renderMenu();
+    });
+    searchClearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      searchFilter = "";
+      searchClearBtn.style.display = "none";
+      renderMenu();
+    });
+
+    document.getElementById("openCartBtn").addEventListener("click", () => {
+      updateDockAndModal();
+      document.getElementById("cartModal").classList.add("open");
+    });
+    document.getElementById("closeCartModal").addEventListener("click", () => {
+      document.getElementById("cartModal").classList.remove("open");
+    });
+
+    document.querySelectorAll(".mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        deliveryMode = btn.getAttribute("data-mode");
+        document.getElementById("cliEnderecoWrap").style.display = deliveryMode === "entrega" ? "block" : "none";
+      });
+    });
+
+    document.querySelectorAll(".pay-card-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".pay-card-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedPayment = btn.getAttribute("data-pay");
+      });
+    });
+
+    // Rastreio automático de endereço pelo CEP (ViaCEP)
+    let ultimoCepBuscado = "";
+    const cliCepInput = document.getElementById("cliCep");
+    const cepStatusEl = document.getElementById("cepStatus");
+
+    async function buscarCepAutomatico(cepLimpo) {
+      if (cepLimpo.length !== 8 || cepLimpo === ultimoCepBuscado) return;
+      ultimoCepBuscado = cepLimpo;
+      const tr = t();
+
+      cepStatusEl.textContent = tr.cepLoading;
+      cepStatusEl.className = "cep-status";
+
+      try {
+        const resp = await fetch(`https://viacep.com.br/ws/${cepLimpo}/json/`);
+        if (!resp.ok) throw new Error("Erro na consulta");
+        const dados = await resp.json();
+
+        if (dados.erro) {
+          cepStatusEl.textContent = tr.cepNotFound;
+          cepStatusEl.className = "cep-status err";
+          return;
+        }
+
+        document.getElementById("cliRua").value = dados.logradouro || "";
+        document.getElementById("cliBairro").value = dados.bairro || "";
+        document.getElementById("cliCidade").value = dados.localidade ? `${dados.localidade}/${dados.uf}` : "";
+
+        cepStatusEl.textContent = tr.cepFound;
+        cepStatusEl.className = "cep-status ok";
+
+        document.getElementById("cliNumero").focus();
+      } catch (_) {
+        cepStatusEl.textContent = tr.cepError;
+        cepStatusEl.className = "cep-status err";
+      }
+    }
+
+    cliCepInput.addEventListener("input", (e) => {
+      const digitos = e.target.value.replace(/\D/g, "").slice(0, 8);
+      e.target.value = digitos.length > 5 ? `${digitos.slice(0, 5)}-${digitos.slice(5)}` : digitos;
+
+      if (digitos.length < 8) {
+        ultimoCepBuscado = "";
+        cepStatusEl.textContent = t().cepHint;
+        cepStatusEl.className = "cep-status";
+      } else if (digitos.length === 8) {
+        buscarCepAutomatico(digitos);
+      }
+    });
+
+    document.getElementById("btnEnviarZap").addEventListener("click", () => {
+      const tr = t();
+      const fone = getCfgValue("whatsapp").replace(/\D/g, "");
+      if (!fone) {
+        showToast(tr.needWhatsapp);
+        return;
+      }
+
+      const { rows, subtotal } = getCartTotals();
+      if (!rows.length) {
+        showToast(tr.emptyCart);
+        return;
+      }
+
+      const nome = document.getElementById("cliNome").value.trim();
+      const cep = document.getElementById("cliCep").value.trim();
+      const rua = document.getElementById("cliRua").value.trim();
+      const numero = document.getElementById("cliNumero").value.trim();
+      const bairro = document.getElementById("cliBairro").value.trim();
+      const cidade = document.getElementById("cliCidade").value.trim();
+      const complemento = document.getElementById("cliComplemento").value.trim();
+      const obs = document.getElementById("cliObs").value.trim();
+
+      if (!nome) {
+        showToast(tr.needName);
+        return;
+      }
+      if (deliveryMode === "entrega") {
+        if (!rua) {
+          showToast(tr.needStreet);
+          return;
+        }
+        if (!numero) {
+          showToast(tr.needNumber);
+          document.getElementById("cliNumero").focus();
+          return;
+        }
+      }
+
+      const codigoPedido = "#" + Math.random().toString(36).substring(2, 7).toUpperCase();
+
+      let texto = `*${LOJA_CONFIG.nome}* (${currentLang.toUpperCase()})\n`;
+      texto += `*${tr.zapOrder}:* ${codigoPedido}\n\n`;
+      texto += `*${tr.zapClient}:* ${nome}\n`;
+      texto += `*${tr.zapType}:* ${deliveryMode === "entrega" ? tr.entrega : tr.retirada}\n`;
+      if (deliveryMode === "entrega") {
+        let enderecoCompleto = `${rua}, ${numero}`;
+        if (complemento) enderecoCompleto += ` (${complemento})`;
+        if (bairro) enderecoCompleto += ` - ${bairro}`;
+        if (cidade) enderecoCompleto += ` - ${cidade}`;
+        if (cep) enderecoCompleto += ` | CEP: ${cep}`;
+        texto += `*${tr.zapAddress}:* ${enderecoCompleto}\n`;
+      }
+      texto += `\n*${tr.zapItems}:*\n\n`;
+      const blocosItens = rows.map((r) => {
+        const nomeTrad = trText(r.nome, ITEM_I18N);
+        let bloco = `• ${r.qty}x ${nomeTrad} — ${fmtMoney(r.total)}`;
+        if (r.opcoesTexto) bloco += `\n  _${r.opcoesTexto}_`;
+        if (r.obs) bloco += `\n  _${tr.zapItemObs}: ${r.obs}_`;
+        return bloco;
+      });
+      texto += blocosItens.join("\n\n");
+      texto += `\n\n*${tr.zapSubtotal}:* ${fmtMoney(subtotal)}\n`;
+      texto += `*${tr.zapPayment}:* ${selectedPayment === "Cartão" ? tr.cartao : selectedPayment}\n`;
+      if (obs) texto += `*${tr.zapObs}:* ${obs}\n`;
+
+      window.open(`https://wa.me/${fone}?text=${encodeURIComponent(texto)}`, "_blank");
+    });
+
+    applyStoreMedia();
+    applyLanguageUI();
+    detectarIdiomaAutomatico();
+  </script>
+</body>
+</html>
